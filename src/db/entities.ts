@@ -18,6 +18,9 @@ export async function createWorld(name: string, themeId: ThemeId, genre: string,
   await db.worlds.add(world);
   return world;
 }
+export async function deleteWorld(id: string): Promise<void> {
+  await db.worlds.delete(id);
+}
 export async function updateWorldTheme(worldId: string, themeId: ThemeId): Promise<void> {
   await db.worlds.update(worldId, { themeId, updatedAt: Date.now() });
 }

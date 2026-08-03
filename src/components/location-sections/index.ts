@@ -19,6 +19,7 @@ import {
 import { LocationTypeSection } from "./LocationTypeSection";
 import { IdentitySection } from "./IdentitySection";
 import { AtmosphereSection } from "./AtmosphereSection";
+import { InhabitantsSection } from "./InhabitantsSection";
 import type { ThemeId } from "../../types/entities";
 import type { ComponentType } from "react";
 import type { SectionProps } from "./types";
@@ -54,6 +55,13 @@ export const LOCATION_SECTIONS_BY_THEME: Record<ThemeId, SectionConfig[]> = {
       desc: "How this place feels — the sensory and emotional texture of being here.",
       Component: AtmosphereSection,
     },
+    {
+      id: "inhabitants",
+      label: "Inhabitants",
+      icon: IconUsers,
+      desc: "The people or creatures who call this place home.",
+      Component: InhabitantsSection,
+    }
   ],
   romance: [
     {
