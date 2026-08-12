@@ -5,7 +5,7 @@ import { useTheme } from "../theme/theme";
 import { LOCATION_SECTIONS_BY_THEME } from "../components/location-sections";
 import { useEffect, useRef, useState } from "react";
 import type { AnyEntity, Location } from "../types/entities";
-import { getAllEntities, getEntity } from "../db/entities";
+import { createLocation, getAllEntities, getEntity, updateLocation } from "../db/entities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 
 export function LocationEditorPage() {
@@ -47,7 +47,34 @@ export function LocationEditorPage() {
     setDraft((prev) => ({ ...prev, [field]: value }));
   }
 
-  console.log(draft)
+  const handleSave = async() =>{
+    if (!currentWorldId) return;
+    if(id){
+      await updateLocation(id, draft);
+    } else {
+      await createLocation(currentWorldId, { ...draft, locationType: draft.locationType ?? "" });
+    }
+
+    navigate(`/world/${currentWorldId}/locations`);
+  }
+
+  const handleNextSection = () => {
+    const nextIndex = (currentSectionIndex + 1) % sections.length;
+    setActiveSectionId(sections[nextIndex].id);
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }
+  
+  const handlePreviousSection = () => {
+    const prevIndex = (currentSectionIndex - 1 + sections.length) % sections.length;
+    setActiveSectionId(sections[prevIndex].id);
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }
+
+  
   const currentSectionIndex =sections.findIndex(
     (s) => s.id === activeSectionId,
   );
@@ -114,6 +141,28 @@ export function LocationEditorPage() {
                       <hr className="border-border py-2" />
                     </div>
           <ActiveComponent  draft={draft} onChange={handleChange} locationId={id ?? null} worldId={currentWorldId ?? ''}/>
+          <div className="flex justify-between items-center">
+            <button
+            onClick={handleSave}
+            className="mt-6 rounded-md bg-accent-primary px-4 py-2 text-bg-base"
+          >
+            Save
+          </button>
+          <div>
+            <button
+              onClick={handlePreviousSection}
+              className="mt-6 mr-2 rounded-md bg-bg-surface px-4 py-2 text-text-primary border border-border"
+            >
+              Prev
+            </button>
+            <button
+              onClick={handleNextSection}
+              className="mt-6 rounded-md bg-bg-surface px-4 py-2 text-text-primary border border-border"
+            >
+              Next
+            </button>
+          </div>
+          </div>
         </div>
       </div>
     </div>

@@ -20,6 +20,10 @@ import { LocationTypeSection } from "./LocationTypeSection";
 import { IdentitySection } from "./IdentitySection";
 import { AtmosphereSection } from "./AtmosphereSection";
 import { InhabitantsSection } from "./InhabitantsSection";
+import { SecretsSection } from "./SecretsSection";
+import { RomanticRoleSection } from "./RomanticRoleSection";
+import { SocietySection } from "./SocietySection";
+import { NotesSection } from "./NotesSection";
 import type { ThemeId } from "../../types/entities";
 import type { ComponentType } from "react";
 import type { SectionProps } from "./types";
@@ -61,6 +65,20 @@ export const LOCATION_SECTIONS_BY_THEME: Record<ThemeId, SectionConfig[]> = {
       icon: IconUsers,
       desc: "The people or creatures who call this place home.",
       Component: InhabitantsSection,
+    },
+     {
+      id: "secrets",
+      label: "Secrets",
+      icon: IconLock,
+      desc: "What only you the writer know — hidden from characters and reader alike.",
+      Component: SecretsSection,
+    },
+    {
+      id: "notes",
+      label: "Writer's Notes",
+      icon: IconNotes,
+      desc: "Your scratchpad — inspirations, open questions, things to return to.",
+      Component: NotesSection,
     }
   ],
   romance: [
@@ -85,6 +103,28 @@ export const LOCATION_SECTIONS_BY_THEME: Record<ThemeId, SectionConfig[]> = {
       desc: "How this place feels — through all the senses.",
       Component: AtmosphereSection,
     },
+    {
+      id: "romanticRole",
+      label: "Romantic Role",
+      icon: IconHeart,
+      desc: "What does this place mean to the love story — and to the characters within it?",
+      Component: RomanticRoleSection,
+    },
+    {
+      id: "secrets",
+      label: "Secrets",
+      icon: IconLock,
+      desc: "What this place hides — from the characters or the reader.",
+      Component: SecretsSection,
+    },
+    {
+      id: "notes",
+      label: "Writer's Notes",
+      icon: IconNotes,
+      desc: "Your scratchpad — vibes, questions, half-formed ideas.",
+      Component: NotesSection,
+    }
+    
   ],
   "literary-historical": [
     {
@@ -108,5 +148,26 @@ export const LOCATION_SECTIONS_BY_THEME: Record<ThemeId, SectionConfig[]> = {
       desc: "The sensory and social texture of being here — what a character notices upon entering.",
       Component: AtmosphereSection,
     },
+    {
+      id: "society",
+      label: "Society & Power",
+      icon: IconUsers,
+      desc: "The social structure and cultural dynamics of this place.",
+      Component: SocietySection,
+    },
+    {
+      id: "secrets",
+      label: "Secrets",
+      icon: IconLock,
+      desc: "What this place conceals — from characters, readers, or history itself.",
+      Component: SecretsSection,
+    },
+    {
+      id: "notes",
+      label: "Research Notes",
+      icon: IconNotes,
+      desc: "Your working archive — sources, open questions, period details to verify.",
+      Component: NotesSection,
+    }
   ],
 };

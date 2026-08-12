@@ -91,7 +91,7 @@ export async function getEntitiesByType<T extends AnyEntity>(
 
 export async function createLocation(
   worldId: string,
-  data: Partial<Omit<Location, 'id' | 'type' | 'worldId' | 'createdAt' | 'updatedAt'>> & {
+  data: Partial<Omit<Location, 'id' | 'type' | 'worldId' | 'createdAt' | 'updatedAt' | 'completedSections'>> & {
     locationType: Location['locationType'];
   }
 ): Promise<Location> {
@@ -275,6 +275,13 @@ export async function updateCharacter(id: string, changes: Partial<Character>): 
   const existing = (await db.entities.get(id)) as Character;
   const updated: Character = { ...existing, ...changes, id, type: 'character', updatedAt: Date.now() };
   updated.completedSections = computeCompletedSections(updated);
+  await db.entities.put(updated);
+}
+
+export async function updateLocation(id:string, changes: Partial<Location>){
+  const existing = (await db.entities.get(id) as Location);
+  const updated: Location = {...existing, ...changes, id, type:'location', updatedAt: Date.now()};
+  updated.completedSections = computeCompletedLocationSections(updated);
   await db.entities.put(updated);
 }
 

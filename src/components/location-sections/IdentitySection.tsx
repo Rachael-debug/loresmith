@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { Field } from "../character-sections/Field";
 import type { SectionProps } from "./types";
 import { useTheme } from "../../theme/theme";
-import { IDENTITY_ROWS_BY_THEME } from "./identityFieldsByTheme";
+import { IDENTITY_ROWS_BY_THEME } from "./SectionsFieldByTheme";
 
 export function IdentitySection({ draft, onChange }: SectionProps) {
   const [tagInput, setTagInput] = useState("");

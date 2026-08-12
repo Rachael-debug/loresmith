@@ -1,7 +1,7 @@
 import { Field } from "../character-sections/Field";
 import type { SectionProps } from "./types";
 import { useTheme } from "../../theme/theme";
-import { ATMOSPHERE_FIELDS_BY_THEME } from "./AtmosphereFieldsByTheme";
+import { ATMOSPHERE_FIELDS_BY_THEME } from "./SectionsFieldByTheme";
 import { Fieldtwo } from "../character-sections/Fieldtwo";
 
 export function AtmosphereSection({ draft, onChange }: SectionProps) {
