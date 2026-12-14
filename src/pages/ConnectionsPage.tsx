@@ -35,15 +35,19 @@ export function ConnectionsPage() {
     useState<Relationship["relationshipType"]>("ally");
 
   useEffect(() => {
-    if (currentWorldId) {
-      refresh(currentWorldId);
-    }
+    if (!currentWorldId) return;
+    let cancelled = false;
+    (async () => {
+      const nextEntities = await getAllEntities(currentWorldId);
+      if (cancelled) return;
+      setEntities(nextEntities);
+      const nextRelationships = await getRelationships(currentWorldId);
+      if (!cancelled) setRelationships(nextRelationships);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setEntities(await getAllEntities(worldId));
-    setRelationships(await getRelationships(worldId));
-  }
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();

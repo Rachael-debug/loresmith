@@ -16,6 +16,22 @@ import IndividualNote from "../components/individualNote";
 import AddNote from "../components/AddNoteDialog";
 
 
+async function loadNotesData(worldId: string) {
+  const [entities, notes] = await Promise.all([
+    getAllEntities(worldId),
+    getWorldNotes(worldId),
+  ]);
+  return {
+    entities,
+    notes: notes.map((n) => ({
+      ...n,
+      updatedAt: formatDistanceToNow(new Date(n.updatedAt), {
+        addSuffix: true,
+      }),
+    })),
+  };
+}
+
 export function NotesPage() {
   const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const [entitiesToReview, setEntitiesToReview] = useState<WorldNote[]>([]);
@@ -29,25 +45,26 @@ export function NotesPage() {
   const [selectedNote, setSelectedNote] = useState<WorldNote>();
   const [showAddConfirm, setShowAddConfirm] = useState(false);
 
-  useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
-  }, [currentWorldId]);
-
   async function refresh(worldId: string) {
-
-    setAllEntities(await getAllEntities(worldId));
+    const { entities, notes } = await loadNotesData(worldId);
+    setAllEntities(entities);
     setSelectedNote(undefined);
-    getWorldNotes(worldId).then((notes) =>
-      setEntitiesToReview(
-        notes.map((n) => ({
-          ...n,
-          updatedAt: formatDistanceToNow(new Date(n.updatedAt), {
-            addSuffix: true,
-          }),
-        })),
-      ),
-    );
+    setEntitiesToReview(notes);
   }
+
+  useEffect(() => {
+    if (!currentWorldId) return;
+    let cancelled = false;
+    loadNotesData(currentWorldId).then(({ entities, notes }) => {
+      if (cancelled) return;
+      setAllEntities(entities);
+      setSelectedNote(undefined);
+      setEntitiesToReview(notes);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentWorldId]);
 
   console.log(entitiesToReview);
 

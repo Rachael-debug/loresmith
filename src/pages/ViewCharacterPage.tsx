@@ -27,12 +27,15 @@ export default function ViewCharacterPage() {
 
   const { theme } = useTheme();
   useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
+    if (!currentWorldId) return;
+    let cancelled = false;
+    getAllEntities(currentWorldId).then((entities) => {
+      if (!cancelled) setAllEntities(entities);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-      setAllEntities(await getAllEntities(worldId));
-    }
 
   useEffect(() => {
     if (id) {

@@ -22,16 +22,18 @@ export default function AddNote({
 
   useEffect(() => {
     if (!currentWorldId) return;
-    refresh(currentWorldId);
+    let cancelled = false;
+    getAllEntities(currentWorldId).then((entities) => {
+      if (cancelled) return;
+      setAllEntities(entities);
+      if (entities.length > 0) {
+        setSelectedEntityId((prev) => prev || entities[0].id);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    const entities = await getAllEntities(worldId);
-    setAllEntities(entities);
-    if (!selectedEntityId && entities.length > 0) {
-      setSelectedEntityId(entities[0].id);
-    }
-  }
 
   const selectedEntity =
     allEntities.find((entity) => entity.id === selectedEntityId) ?? null;

@@ -73,15 +73,19 @@ export function GraphPage() {
   const [relationships, setRelationships] = useState<Relationship[]>([]);
 
   useEffect(() => {
-    if (currentWorldId) {
-      refresh(currentWorldId);
-    }
+    if (!currentWorldId) return;
+    let cancelled = false;
+    (async () => {
+      const nextEntities = await getAllEntities(currentWorldId);
+      if (cancelled) return;
+      setEntities(nextEntities);
+      const nextRelationships = await getRelationships(currentWorldId);
+      if (!cancelled) setRelationships(nextRelationships);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setEntities(await getAllEntities(worldId));
-    setRelationships(await getRelationships(worldId));
-  }
 
   const nodes = useMemo(() => layoutNodes(entities), [entities]);
   const edges = useMemo(() => toEdges(relationships), [relationships]);

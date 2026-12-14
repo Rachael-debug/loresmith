@@ -23,12 +23,15 @@ export function LocationEditorPage() {
   const [draft, setDraft] = useState<Partial<Location>>({});
 
   useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
+    if (!currentWorldId) return;
+    let cancelled = false;
+    getAllEntities(currentWorldId).then((entities) => {
+      if (!cancelled) setAllEntities(entities);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setAllEntities(await getAllEntities(worldId));
-  }
 
   const activeSection = sections.find((s) => s.id === activeSectionId) ?? sections[0];
   const ActiveComponent = activeSection.Component;
