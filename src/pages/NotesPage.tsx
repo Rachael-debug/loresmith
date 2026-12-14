@@ -21,15 +21,11 @@ async function loadNotesData(worldId: string) {
     getAllEntities(worldId),
     getWorldNotes(worldId),
   ]);
-  return {
-    entities,
-    notes: notes.map((n) => ({
-      ...n,
-      updatedAt: formatDistanceToNow(new Date(n.updatedAt), {
-        addSuffix: true,
-      }),
-    })),
-  };
+  return { entities, notes };
+}
+
+function formatUpdatedAt(updatedAt: number) {
+  return formatDistanceToNow(new Date(updatedAt), { addSuffix: true });
 }
 
 export function NotesPage() {
@@ -85,9 +81,7 @@ export function NotesPage() {
     const updatedNote = {
     ...note,
     content: newContent,
-    updatedAt: formatDistanceToNow(new Date(), {
-            addSuffix: true,
-          }),
+    updatedAt: Date.now(),
   };
 
    setSelectedNote(updatedNote);
@@ -246,7 +240,7 @@ export function NotesPage() {
                       </div>
                     </div>
                     <p className="text-[10px] text-text-secondary italic mt-2 place-items-baseline">
-                      {note.updatedAt.toLocaleString()}
+                      {formatUpdatedAt(note.updatedAt)}
                     </p>
                   </div>
                 </div>
@@ -258,7 +252,7 @@ export function NotesPage() {
                   <IconX onClick={() => setSelectedNote(undefined)} size={20} className="fixed right-2 mt-2 cursor-pointer z-1" />
                   <IndividualNote
                     note={selectedNote}
-                    date={selectedNote.updatedAt.toLocaleString()}
+                    date={formatUpdatedAt(selectedNote.updatedAt)}
                     handleEdit={(nextContent) => handleEdit(selectedNote, nextContent)}
                     handleDelete={() => handleDelete(selectedNote)}
                   />

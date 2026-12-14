@@ -231,7 +231,7 @@ export interface WorldNote {
   kind: WorldNoteKind;
   label: 'Pinned' | 'Notes' | 'Secret' | 'Research';
   content: string;
-  updatedAt: number | string | Date;
+  updatedAt: number;
 }
 
 /** True when an entity has writer-only notes, secrets, or research to review. */
@@ -288,7 +288,7 @@ function getEntityNotes(entity: AnyEntity): WorldNote[] {
 
 export async function getWorldNotes(worldId: string): Promise<WorldNote[]> {
   const entities = await db.entities.where({ worldId }).filter(hasWriterContent).toArray();
-  return entities.flatMap(getEntityNotes).sort((a, b) => b.updatedAt.toLocaleString().localeCompare(a.updatedAt.toLocaleString()));
+  return entities.flatMap(getEntityNotes).sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
 export async function updateWorldNote(note: WorldNote, nextContent: string): Promise<void> {
