@@ -8,7 +8,14 @@ import { useTheme } from "../theme/theme";
 import { IconChevronLeft } from "@tabler/icons-react";
 import { MobileNavigationTrigger } from "../components/WorldNav";
 
+// Keyed on the route id so that going from /:id to /new (or to another id)
+// mounts a fresh editor instead of keeping the previous draft.
 export function CharacterEditorPage() {
+  const { id } = useParams<{ id?: string }>();
+  return <CharacterEditor key={id ?? "new"} />;
+}
+
+function CharacterEditor() {
   const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
   const navigate = useNavigate();
   const storeWorldId = useWorldStore((s) => s.currentWorldId);

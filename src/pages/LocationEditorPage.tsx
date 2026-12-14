@@ -9,7 +9,14 @@ import { createLocation, getAllEntities, getEntity, updateLocation } from "../db
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { MobileNavigationTrigger } from "../components/WorldNav";
 
+// Keyed on the route id so that going from /:id to /new (or to another id)
+// mounts a fresh editor instead of keeping the previous draft.
 export function LocationEditorPage() {
+  const { id } = useParams<{ id?: string }>();
+  return <LocationEditor key={id ?? "new"} />;
+}
+
+function LocationEditor() {
   const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
   const navigate = useNavigate();
   const storeWorldId = useWorldStore((s) => s.currentWorldId);
