@@ -93,7 +93,7 @@ export default function AllEntitiesPage() {
                         <div
                           key={c.id}
                           className={`card ${selectedCharacter?.id === c.id ? "cardselected" : ""}`}
-                          onClick={() => {  setSelectedCharacter(c), setSelectedLocation(undefined)}}
+                          onClick={() => { setSelectedCharacter(c); setSelectedLocation(undefined); }}
                         >
                           <h4 className="text-sm text-text-secondary">
                             {c.role} . {c.status}
@@ -165,7 +165,7 @@ export default function AllEntitiesPage() {
                       )
                       .map((c) => (
                         <div key={c.id} 
-                        onClick={() => {setSelectedLocation(c.type === "location" ? c : undefined), setSelectedCharacter(undefined)}}
+                        onClick={() => { setSelectedLocation(c.type === "location" ? c : undefined); setSelectedCharacter(undefined); }}
                         className={`card ${selectedLocation?.id === c.id ? "cardselected" : ""}`}>
                           {c.type === "location" && (
                             <h4 className="text-sm text-accent-secondary">

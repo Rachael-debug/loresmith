@@ -68,7 +68,8 @@ export function IdentitySection({ draft, onChange }: SectionProps) {
             <div
               key={r.title}
               onClick={() => {
-                (onChange("role", r.title), setCustom(false));
+                onChange("role", r.title);
+                setCustom(false);
               }}
               className={`border rounded-sm p-3 text-text-primary/90 text-sm cursor-pointer   ${isActive ? "bg-bg-surface-alt border-accent-primary text-accent-primary" : "bg-bg-card border-border"}`}
             >
