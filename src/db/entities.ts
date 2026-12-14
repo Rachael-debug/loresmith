@@ -18,8 +18,13 @@ export async function createWorld(name: string, themeId: ThemeId, genre: string,
   await db.worlds.add(world);
   return world;
 }
+/** Deletes a world together with all of its entities and relationships. */
 export async function deleteWorld(id: string): Promise<void> {
-  await db.worlds.delete(id);
+  await db.transaction('rw', db.worlds, db.entities, db.relationships, async () => {
+    await db.relationships.where({ worldId: id }).delete();
+    await db.entities.where({ worldId: id }).delete();
+    await db.worlds.delete(id);
+  });
 }
 export async function updateWorldTheme(worldId: string, themeId: ThemeId): Promise<void> {
   await db.worlds.update(worldId, { themeId, updatedAt: Date.now() });
@@ -413,8 +418,13 @@ export async function updateLocation(id:string, changes: Partial<Location>){
   await db.entities.put(updated);
 }
 
+/** Deletes an entity and every relationship that points to or from it. */
 export async function deleteEntity(id: string): Promise<void> {
-  await db.entities.delete(id);
+  await db.transaction('rw', db.entities, db.relationships, async () => {
+    await db.relationships.where('sourceId').equals(id).delete();
+    await db.relationships.where('targetId').equals(id).delete();
+    await db.entities.delete(id);
+  });
 }
 
 export async function fetchBoundCharacters(locationId: string, worldId: string): Promise<Character[]> {
