@@ -95,7 +95,7 @@ export function WorldTiesSection({ draft, onChange, characterId, worldId }: Sect
 
   const selectClasses = 'rounded-sm border focus:outline-1 border-border bg-bg-surface px-2 py-1.5 text-text-primary';
 
-  function TieList({ ties }: { ties: Relationship[] }) {
+  function renderTieList(ties: Relationship[]) {
     return (
       <ul className="mt-2 flex flex-col gap-1">
         {ties.map((r) => {
@@ -135,7 +135,7 @@ export function WorldTiesSection({ draft, onChange, characterId, worldId }: Sect
           <p className="mt-1 text-sm italic text-text-secondary">Save this character first to link other locations.</p>
         ) : (
           <>
-            <TieList ties={locationTies} />
+            {renderTieList(locationTies)}
             <AddTieControl
               options={locations.filter((l) => l.id !== draft.homeLocationId)}
               relationshipTypes={LOCATION_RELATIONSHIP_TYPES}
@@ -151,7 +151,7 @@ export function WorldTiesSection({ draft, onChange, characterId, worldId }: Sect
           <p className="mt-1 text-sm italic text-text-secondary">Save this character first to link other characters.</p>
         ) : (
           <>
-            <TieList ties={characterTies} />
+            {renderTieList(characterTies)}
             <AddTieControl
               options={allEntities.filter((e) => e.type === 'character' && e.id !== characterId)}
               relationshipTypes={CHARACTER_RELATIONSHIP_TYPES}

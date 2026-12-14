@@ -55,7 +55,7 @@ export function CreateWorldPage() {
   // ── Step labels ────────────────────────────────────────────────
   const STEP_LABELS = ['Name', 'Genre', 'Theme', 'Review'];
 
-  function StepBar() {
+  function renderStepBar() {
     return (
       <div className="home flex items-center justify-center gap-0 border-b border-white/6 px-7 py-4">
         {STEP_LABELS.map((label, i) => {
@@ -279,7 +279,7 @@ export function CreateWorldPage() {
         </button>
       </div>
 
-      <StepBar />
+      {renderStepBar()}
 
       <div className="home flex flex-1 flex-col items-center overflow-y-auto px-7 py-8">
         {step === 1 && step1()}
