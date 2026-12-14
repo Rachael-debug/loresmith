@@ -205,6 +205,133 @@ export async function getAllEntities(worldId: string): Promise<AnyEntity[]> {
   return db.entities.where({ worldId }).toArray();
 }
 
+function hasPopulatedContent(value: unknown): boolean {
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasPopulatedContent);
+  if (value && typeof value === 'object') {
+    return Object.values(value).some(hasPopulatedContent);
+  }
+  return false;
+}
+
+export type WorldNoteKind = 'pinned' | 'notes' | 'secret' | 'research';
+
+export interface WorldNote {
+  id: string;
+  field?: string;
+  entityId: string;
+  entityName: string;
+  entityType: AnyEntity['type'];
+  kind: WorldNoteKind;
+  label: 'Pinned' | 'Notes' | 'Secret' | 'Research';
+  content: string;
+  updatedAt: number | string | Date;
+}
+
+/** True when an entity has writer-only notes, secrets, or research to review. */
+export function hasWriterContent(entity: AnyEntity): boolean {
+  return (
+    ('writerNotes' in entity && hasPopulatedContent(entity.writerNotes)) ||
+    ('pinnedNote' in entity && hasPopulatedContent(entity.pinnedNote)) ||
+    ('secrets' in entity && hasPopulatedContent(entity.secrets)) ||
+    ('research' in entity && hasPopulatedContent(entity.research))
+  );
+}
+
+function getEntityNotes(entity: AnyEntity): WorldNote[] {
+  const notes: WorldNote[] = [];
+
+  const addNote = (
+    key: string,
+    kind: WorldNoteKind,
+    label: WorldNote['label'],
+    content: unknown,
+  ) => {
+    if (typeof content !== 'string' || !hasPopulatedContent(content)) return;
+
+    notes.push({
+      id: `${entity.id}:${key}`,
+      field: key,
+      entityId: entity.id,
+      entityName: entity.name,
+      entityType: entity.type,
+      kind,
+      label,
+      content,
+      updatedAt: entity.updatedAt,
+    });
+  };
+
+  if ('pinnedNote' in entity) addNote('pinnedNote', 'pinned', 'Pinned', entity.pinnedNote);
+  if ('writerNotes' in entity) addNote('writerNotes', 'notes', 'Notes', entity.writerNotes);
+
+  if ('secrets' in entity) {
+    for (const [field, content] of Object.entries(entity.secrets ?? {})) {
+      addNote(`secrets:${field}`, 'secret', 'Secret', content);
+    }
+  }
+
+  if ('research' in entity) {
+    for (const [field, content] of Object.entries(entity.research ?? {})) {
+      addNote(`research:${field}`, 'research', 'Research', content);
+    }
+  }
+
+  return notes;
+}
+
+export async function getWorldNotes(worldId: string): Promise<WorldNote[]> {
+  const entities = await db.entities.where({ worldId }).filter(hasWriterContent).toArray();
+  return entities.flatMap(getEntityNotes).sort((a, b) => b.updatedAt.toLocaleString().localeCompare(a.updatedAt.toLocaleString()));
+}
+
+export async function updateWorldNote(note: WorldNote, nextContent: string): Promise<void> {
+  const entity = await db.entities.get(note.entityId);
+  if (!entity) return;
+
+  const updatedEntity = { ...entity };
+  const cleanedContent = nextContent.trim();
+
+  if (note.kind === 'pinned' && 'pinnedNote' in updatedEntity) {
+    updatedEntity.pinnedNote = cleanedContent;
+  }
+
+  if (note.kind === 'notes' && 'writerNotes' in updatedEntity) {
+    updatedEntity.writerNotes = cleanedContent;
+  }
+
+  if (note.kind === 'secret' && 'secrets' in updatedEntity && note.field) {
+    const secretKey = note.field.split(':').at(1);
+    if (secretKey) {
+      updatedEntity.secrets = {
+        ...(updatedEntity.secrets ?? {}),
+        [secretKey]: cleanedContent,
+      };
+    }
+  }
+
+  if (note.kind === 'research' && 'research' in updatedEntity && note.field) {
+    const researchKey = note.field.split(':').at(1);
+    if (researchKey) {
+      updatedEntity.research = {
+        ...(updatedEntity.research ?? {}),
+        [researchKey]: cleanedContent,
+      };
+    }
+  }
+
+  if (updatedEntity.type === 'character') {
+    updatedEntity.completedSections = computeCompletedSections(updatedEntity as Character);
+  }
+
+  if (updatedEntity.type === 'location') {
+    updatedEntity.completedSections = computeCompletedLocationSections(updatedEntity as Location);
+  }
+
+  updatedEntity.updatedAt = Date.now();
+  await db.entities.put(updatedEntity);
+}
+
 export async function getRelationships(worldId: string): Promise<Relationship[]> {
   return db.relationships.where({ worldId }).toArray();
 }

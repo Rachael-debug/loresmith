@@ -97,6 +97,7 @@ export interface VocabularyTokens {
   connectionsLabel: string;
   graphLabel: string;
   timelineLabel: string;
+  notesLabel: string;
   emptyTitle: EntityLabels;
   emptySubtitle: EntityLabels;
   arcOneSubtitle: string;
@@ -183,6 +184,7 @@ export const darkFantasyTheme: Theme = {
     connectionsLabel: "Bonds",
     graphLabel: "Web",
     timelineLabel: "Annals of Time",
+    notesLabel: "Scrolls",
     emptyTitle: {
       character: "No souls inscribed yet",
       location: "No realms recorded",
@@ -279,6 +281,7 @@ export const romanceTheme: Theme = {
     connectionsLabel: "Bonds",
     graphLabel: "Web",
     timelineLabel: "Moments",
+    notesLabel: "KeepSakes",
     emptyTitle: {
       character: "No one has walked in yet",
       location: "No settings written yet",
@@ -369,6 +372,7 @@ export const literaryHistoricalTheme: Theme = {
     connectionsLabel: "References",
     graphLabel: "Index",
     timelineLabel: "Chronology",
+    notesLabel: "Archive",
     emptyTitle: {
       character: "No personages recorded",
       location: "No locales catalogued",

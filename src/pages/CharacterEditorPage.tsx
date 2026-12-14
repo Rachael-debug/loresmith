@@ -6,6 +6,7 @@ import { CHARACTER_SECTIONS } from "../components/character-sections";
 import type { Character } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { IconChevronLeft } from "@tabler/icons-react";
+import { MobileNavigationTrigger } from "../components/WorldNav";
 
 export function CharacterEditorPage() {
   const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
@@ -82,6 +83,7 @@ const sectionNumber = currentSectionIndex >= 0 ? currentSectionIndex + 1 : 1;
         className={`flex sticky items-center justify-between p-4 font-display border-b border-b-border  ${theme.id === "literary-historical" ? "bg-bg-surface-alt after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#1a1a14] after:opacity-[0.06]" : " bg-bg-surface "}`}
       >
         <div className="flex gap-2 items-center">
+          <MobileNavigationTrigger />
           <p
             onClick={() => currentWorldId && navigate(`/world/${currentWorldId}/characters`)}
             className=" flex gap-2 text-sm cursor-pointer font-body items-center"
@@ -96,7 +98,7 @@ const sectionNumber = currentSectionIndex >= 0 ? currentSectionIndex + 1 : 1;
         </div>
       </header>
       <div className="flex flex-1 overflow-y-hidden">
-        <nav className="sidebar flex flex-col gap-2 md:w-52 shrink-0 border-r border-border py-4 mt-30 md:mt-0 ">
+        <nav className="sidebar flex flex-col gap-2 md:w-52 shrink-0 border-r border-border py-4 mt-17 md:mt-0 ">
           <p className="p-4 hidden md:block uppercase font-display text-[10px] text-text-secondary tracking-[0.2em]">
             sections
           </p>
