@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
 
 interface User {
@@ -17,20 +17,19 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [user, setUser] = useState<User | null>(null);
-    const [token, setToken] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(()=>{
+    // Read the stored session synchronously on first render, so there is no
+    // render where a logged-in user looks logged out.
+    const [user, setUser] = useState<User | null>(() => {
         const storedToken = sessionStorage.getItem('token');
         const storedUser = sessionStorage.getItem('user');
-
-        if (storedToken && storedUser){
-            setToken(storedToken);
-            setUser(JSON.parse(storedUser));
-        }
-        setIsLoading(false);
-    }, []);
+        return storedToken && storedUser ? JSON.parse(storedUser) : null;
+    });
+    const [token, setToken] = useState<string | null>(() => {
+        const storedToken = sessionStorage.getItem('token');
+        const storedUser = sessionStorage.getItem('user');
+        return storedToken && storedUser ? storedToken : null;
+    });
+    const isLoading = false;
 
     function login(newToken: string, newUser: User){
         sessionStorage.setItem('token', newToken);

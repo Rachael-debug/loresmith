@@ -1,5 +1,5 @@
 import { RichTextView } from "./editor/RichTextView";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { type WorldNote } from "../db/entities";
 import DeleteDialog from "./DeleteDialog";
 import EditDialog from "./EditNoteDialog";
@@ -18,10 +18,13 @@ export default function IndividualNote({
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showEditConfirm, setShowEditConfirm] = useState(false);
   const [draftContent, setDraftContent] = useState(note.content || "");
+  const [prevNote, setPrevNote] = useState(note);
 
-  useEffect(() => {
+  // Reset the draft when a different note is selected.
+  if (note !== prevNote) {
+    setPrevNote(note);
     setDraftContent(note.content || "");
-  }, [note]);
+  }
 
   async function confirmDelete() {
     if (!handleDelete) return;
