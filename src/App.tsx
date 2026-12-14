@@ -233,9 +233,9 @@ export default function App() {
           }
         />
         <Route path="/world/:worldId/*" element={
-          
+          <ProtectedRoute>
             <WorldShell />
-        
+          </ProtectedRoute>
         } />
         <Route path="/world" element={<Navigate to="/dashboard" replace />} />
         <Route path="/create" element={
