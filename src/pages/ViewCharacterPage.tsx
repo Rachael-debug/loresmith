@@ -120,6 +120,7 @@ export default function ViewCharacterPage() {
       {showDeleteConfirm && (
         <DeleteDialog
           entity={character?.name ?? ""}
+          entityName="Character"
           setShowDeleteConfirm={setShowDeleteConfirm}
           confirmDelete={confirmDelete}
         />
