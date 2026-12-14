@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL: string =
+    import.meta.env.VITE_API_URL ?? "http://localhost:5000/api";
 
 export async function signupRequest(email: string, password:string){
     const res = await fetch(`${API_URL}/signup`, {
