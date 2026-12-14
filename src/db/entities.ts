@@ -97,6 +97,7 @@ export async function createLocation(
 ): Promise<Location> {
   const now = Date.now();
   const location: Location = {
+    ...data,
     id: crypto.randomUUID(),
     type: 'location',
     worldId,
