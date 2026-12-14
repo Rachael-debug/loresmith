@@ -11,7 +11,7 @@ import { VIEW_CHARACTER_SECTIONS } from "../components/character-sections";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 
 export default function ViewCharacterPage() {
-  const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
+  const { id } = useParams<{ id?: string; worldId?: string }>();
   const [character, setCharacter] = useState<Character>();
   const navigate = useNavigate();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);

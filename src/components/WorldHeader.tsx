@@ -1,9 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { useTheme, themes } from "../theme/theme";
+import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
-import type { ThemeId } from "../types/entities";
 import { IconSword } from "@tabler/icons-react";
-import { useNavigate, useLocation, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export function WorldHeader() {
   const { theme } = useTheme();
@@ -12,17 +10,8 @@ export function WorldHeader() {
     worlds,
     currentWorldId,
     setCurrentWorldId,
-    createWorld,
-    setWorldTheme,
   } = useWorldStore();
-  const [showForm, setShowForm] = useState(false);
-  const [name, setName] = useState("");
-  const [newWorldTheme, setNewWorldTheme] = useState<ThemeId>("dark-fantasy");
 
-  const { worldId } = useParams<{ worldId: string }>();
-  const location = useLocation();
-  const currentWorld = worlds.find((w) => w.id === currentWorldId);
-  const themeIds = Object.keys(themes) as ThemeId[];
 
   //   async function handleCreate(e: FormEvent) {
   //     e.preventDefault();

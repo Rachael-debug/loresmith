@@ -3,7 +3,6 @@ import { RichTextEditor } from "./editor/RichTextEditor";
 
 export default function EditDialog({
   entity,
-  entityName,
   setShowEditConfirm,
   confirmEdit,
   defaultValue,
@@ -11,7 +10,6 @@ export default function EditDialog({
   onChange,
 }: {
   entity: WorldNote;
-  entityName: string;
   setShowEditConfirm: (show: boolean) => void;
   confirmEdit: () => void;
   defaultValue?: string;

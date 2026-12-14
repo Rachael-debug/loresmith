@@ -13,12 +13,10 @@ import { IconSearch, IconX } from "@tabler/icons-react";
 import * as Switch from "@radix-ui/react-switch";
 import WorldNav, { MobileNavigationTrigger } from "../components/WorldNav";
 import IndividualNote from "../components/individualNote";
-import { useNavigate } from "react-router-dom";
 import AddNote from "../components/AddNoteDialog";
 
 
 export function NotesPage() {
-  const navigate = useNavigate();
   const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const [entitiesToReview, setEntitiesToReview] = useState<WorldNote[]>([]);
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
@@ -243,7 +241,6 @@ export function NotesPage() {
                   <IconX onClick={() => setSelectedNote(undefined)} size={20} className="fixed right-2 mt-2 cursor-pointer z-1" />
                   <IndividualNote
                     note={selectedNote}
-                    _worldId={currentWorldId}
                     date={selectedNote.updatedAt.toLocaleString()}
                     handleEdit={(nextContent) => handleEdit(selectedNote, nextContent)}
                     handleDelete={() => handleDelete(selectedNote)}

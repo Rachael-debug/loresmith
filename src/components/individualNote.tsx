@@ -7,14 +7,12 @@ import EditDialog from "./EditNoteDialog";
 export default function IndividualNote({
   handleDelete,
   note,
-  _worldId,
   date,
   handleEdit,
 }: {
   note: WorldNote;
   handleDelete?: () => Promise<void>;
   handleEdit?: (nextContent: string) => Promise<void>;
-  _worldId: string | null;
   date: string;
 }) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -65,7 +63,6 @@ export default function IndividualNote({
 
       {showEditConfirm && (
         <EditDialog
-          entityName={note.entityType}
           entity={note}
           setShowEditConfirm={setShowEditConfirm}
           confirmEdit={confirmEdit}

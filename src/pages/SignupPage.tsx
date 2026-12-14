@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginRequest, signupRequest } from '../api/auth';
 import { useAuth } from '../auth/AuthContext';
-import { IconEye, IconEyeCancel, IconEyeClosed } from '@tabler/icons-react';
+import { IconEye, IconEyeClosed } from '@tabler/icons-react';
 import Input from '../components/ui/input';
 
 export default function SignupPage() {

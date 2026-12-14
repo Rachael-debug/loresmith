@@ -36,11 +36,6 @@ export default function AddNote({
   const selectedEntity =
     allEntities.find((entity) => entity.id === selectedEntityId) ?? null;
 
- function addNote(entity:AnyEntity){
-    setSelectedEntityId(entity.id);
-
-    
- }
 
   async function handleSave() {
     if (!selectedEntity || !currentWorldId) return;

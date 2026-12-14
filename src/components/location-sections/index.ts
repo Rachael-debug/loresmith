@@ -1,17 +1,11 @@
 import {
   IconCategory,
   IconMapPin,
-  IconClock,
   IconWind,
   IconUsers,
-  IconTimeline,
-  IconMap,
   IconLock,
   IconNotes,
   IconHeart,
-  IconMovie,
-  IconBuildingBank,
-  IconBooks,
   type Icon,
 } from "@tabler/icons-react";
 

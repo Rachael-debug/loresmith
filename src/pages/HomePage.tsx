@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useWorldStore } from '../store/worldStore';
 import { getAllEntities, getEntitiesByType } from '../db/entities';
@@ -7,13 +7,10 @@ import type { ThemeId, World } from '../types/entities';
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { worlds, createWorld, setCurrentWorldId } = useWorldStore();
+  const { worlds, setCurrentWorldId } = useWorldStore();
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [places, setPlaces] = useState<Record<string, number>>({});
   const [characters, setCharacters] = useState<Record<string, number>>({});
-  const [showForm, setShowForm] = useState(false);
-  const [name, setName] = useState('');
-  const [newWorldTheme, setNewWorldTheme] = useState<ThemeId>('dark-fantasy');
   const themeIds = Object.keys(themes) as ThemeId[];
 
   useEffect(() => {

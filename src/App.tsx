@@ -29,7 +29,6 @@ import { NotesPage } from "./pages/NotesPage";
 import { WorldNavMobileNavigationProvider } from "./components/WorldNav";
 import { AuthProvider } from "./auth/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
-import SignupPage from "./pages/SignupPage";
 import LoginPage from "./pages/LoginPage";
 import AuthPage from "./pages/AuthPage";
 
