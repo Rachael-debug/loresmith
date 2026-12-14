@@ -1,6 +1,6 @@
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { useNavigate } from 'react-router-dom';
-import { useEntityLookup } from './EntityLookupContext';
+import { useEntityLookup } from './entityLookup';
 import { useWorldStore } from '../../store/worldStore';
 
 // const ROUTE_BY_TYPE: Record<string, string> = {

@@ -8,7 +8,8 @@ import {
   useNavigate,
   Navigate,
 } from "react-router-dom";
-import { ThemeProvider, useTheme } from "./theme/theme";
+import { useTheme } from "./theme/theme";
+import { ThemeProvider } from "./theme/ThemeProvider";
 import { useWorldStore } from "./store/worldStore";
 import { WorldThemeSync } from "./components/WorldThemeSync";
 import { WorldHeader } from "./components/WorldHeader";
@@ -27,7 +28,7 @@ import ViewCharacterPage from "./pages/ViewCharacterPage";
 import { LocationEditorPage } from "./pages/LocationEditorPage";
 import { NotesPage } from "./pages/NotesPage";
 import { WorldNavMobileNavigationProvider } from "./components/WorldNav";
-import { AuthProvider } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthProvider";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import AuthPage from "./pages/AuthPage";

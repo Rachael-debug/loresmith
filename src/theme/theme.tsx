@@ -5,13 +5,7 @@
 // never a literal hex value, never a theme-specific name like "ember".
 // ===========================================================================
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext } from "react";
 import type { ThemeId } from "../types/entities";
 export type { ThemeId } from "../types/entities";
 
@@ -470,28 +464,10 @@ interface ThemeContextValue {
   setThemeId: (id: ThemeId) => void;
 }
 
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-export function ThemeProvider({
-  children,
-  initialThemeId = "dark-fantasy",
-}: {
-  children: ReactNode;
-  initialThemeId?: ThemeId;
-}) {
-  const [themeId, setThemeId] = useState<ThemeId>(initialThemeId);
-  const theme = themes[themeId];
-
-  useEffect(() => {
-    applyThemeToDocument(theme);
-  }, [theme]);
-
-  return (
-    <ThemeContext.Provider value={{ theme, themeId, setThemeId }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-}
+// The provider component lives in ./ThemeProvider.tsx (kept separate so
+// React Fast Refresh works: a module should export only components or only
+// non-components).
+export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 // Use this for colors/fonts (already on CSS vars, but handy for JS logic)
 // and ALWAYS for vocabulary, since copy can't be expressed as a CSS variable.
