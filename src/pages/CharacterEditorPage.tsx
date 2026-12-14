@@ -11,7 +11,8 @@ import { MobileNavigationTrigger } from "../components/WorldNav";
 export function CharacterEditorPage() {
   const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
   const navigate = useNavigate();
-  const currentWorldId = worldId ?? useWorldStore((s) => s.currentWorldId);
+  const storeWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = worldId ?? storeWorldId;
   const [draft, setDraft] = useState<Partial<Character>>({ status: "alive" });
   const [activeSectionId, setActiveSectionId] = useState(
     CHARACTER_SECTIONS[0].id,

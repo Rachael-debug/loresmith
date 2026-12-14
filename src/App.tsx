@@ -36,7 +36,8 @@ import AuthPage from "./pages/AuthPage";
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const { theme } = useTheme();
   const { worldId } = useParams<{ worldId: string }>();
-  const selectedWorldId = worldId ?? useWorldStore((s) => s.currentWorldId);
+  const storeWorldId = useWorldStore((s) => s.currentWorldId);
+  const selectedWorldId = worldId ?? storeWorldId;
   const linkClasses = ({ isActive }: { isActive: boolean }) => {
     if (theme.shape.pillNav) {
       return `rounded-full px-3 py-1 font-body transition-colors ${isActive ? "bg-accent-primary text-bg-base" : "text-text-secondary"}`;

@@ -12,7 +12,8 @@ import { MobileNavigationTrigger } from "../components/WorldNav";
 export function LocationEditorPage() {
   const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
   const navigate = useNavigate();
-  const currentWorldId = worldId ?? useWorldStore((s) => s.currentWorldId);
+  const storeWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = worldId ?? storeWorldId;
   const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const { theme } = useTheme();
   const sections = LOCATION_SECTIONS_BY_THEME[theme.id];
