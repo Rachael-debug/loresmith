@@ -6,18 +6,20 @@ import {
   HISTORICAL_LOCATION_TYPES,
 } from "./types";
 import { Field } from "../character-sections/Field";
+import type { ThemeId } from "../../types/entities";
+
+const LOCATION_TYPES_BY_THEME: Record<ThemeId, typeof FANTASY_LOCATION_TYPES> = {
+  "dark-fantasy": FANTASY_LOCATION_TYPES,
+  romance: ROMANCE_LOCATION_TYPES,
+  "literary-historical": HISTORICAL_LOCATION_TYPES,
+};
 
 export const typeButtonClass =
   "border rounded-sm p-3 text-text-primary/90 text-sm cursor-pointer";
 
 export function LocationTypeSection({ draft, onChange }: SectionProps) {
   const { theme } = useTheme();
-  const typeOptions =
-    theme.id === "dark-fantasy"
-      ? FANTASY_LOCATION_TYPES
-      : theme.id === "romance"
-        ? ROMANCE_LOCATION_TYPES
-        : HISTORICAL_LOCATION_TYPES;
+  const typeOptions = LOCATION_TYPES_BY_THEME[theme.id];
 
   const selectedType = draft.locationType ?? "";
   const showCustomInput =
