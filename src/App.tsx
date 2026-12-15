@@ -49,9 +49,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       <p
         className={`text-[10px] tracking-[0.2em] uppercase font-body font-light ${theme.id === "literary-historical" ? "text-accent-primary" : "text-text-primary"}`}
       >
-        {theme.id === "dark-fantasy" && "Dominion"}
-        {theme.id === "romance" && "Story"}
-        {theme.id === "literary-historical" && "Overview"}
+        {theme.vocabulary.navOverviewLabel}
       </p>
       <NavLink
         to={selectedWorldId ? `/world/${selectedWorldId}/all` : "/"}
@@ -78,9 +76,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       <p
         className={`text-[10px] tracking-[0.2em] border-t pt-4  uppercase font-body font-light  ${theme.id === "literary-historical" ? "text-accent-primary border-accent-primary" : "text-text-primary border-border"}`}
       >
-        {theme.id === "dark-fantasy" && "Codex"}
-        {theme.id === "romance" && "Registry"}
-        {theme.id === "literary-historical" && "Register"}
+        {theme.vocabulary.navEntitiesLabel}
       </p>
       <NavLink
         to={selectedWorldId ? `/world/${selectedWorldId}/characters` : "/"}
