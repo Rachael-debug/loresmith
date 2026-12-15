@@ -17,7 +17,7 @@ export function RichTextEditor({ content, onChange }: { content: string; onChang
   const btn = (active: boolean) => `rounded px-2 py-0.5 text-sm ${active ? 'bg-bg-card text-text-primary' : 'text-text-secondary'}`;
 
   return (
-    <div className={`rounded-md border border-border ${theme.id === 'literary-historical' ? 'bg-bg-surface-alt' : 'bg-bg-surface'}`}>
+    <div className={`rounded-md border border-border ${theme.classes.inputSurface}`}>
       <div className="flex gap-1 border-b border-border p-1">
         <button type="button" onClick={() => editor.chain().focus().toggleBold().run()} className={btn(editor.isActive('bold'))}>B</button>
         <button type="button" onClick={() => editor.chain().focus().toggleItalic().run()} className={`${btn(editor.isActive('italic'))} italic`}>I</button>
