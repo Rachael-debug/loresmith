@@ -2,7 +2,6 @@ import { Field } from "../character-sections/Field";
 import type { SectionProps } from "./types";
 import { useTheme } from "../../theme/theme";
 import { ATMOSPHERE_FIELDS_BY_THEME } from "./SectionsFieldByTheme";
-import { Fieldtwo } from "../character-sections/Fieldtwo";
 
 export function AtmosphereSection({ draft, onChange }: SectionProps) {
   const updateAtmosphere = (
@@ -63,7 +62,7 @@ export function AtmosphereSection({ draft, onChange }: SectionProps) {
       <hr />
       <div className="grid grid-cols-2 gap-3">
         {fields.map((field) => (
-        <Fieldtwo
+        <Field variant="boxed"
           key={field.key}
           label={field.label}
           placeholder={field.placeholder}
