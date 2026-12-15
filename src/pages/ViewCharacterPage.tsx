@@ -93,9 +93,9 @@ export default function ViewCharacterPage() {
             <p
               key={s.id}
               onClick={() => setActiveSectionId(s.id)}
-              className={`nav flex w-full items-center gap-2 px-4 py-2 text-left text-sm font-body border-0 cursor-pointer  ${theme.id === "romance" ? "border-b-2" : "border-b-2"} hover:bg-bg-surface  ${
+              className={`nav flex w-full items-center gap-2 px-4 py-2 text-left text-sm font-body border-0 cursor-pointer  border-b-2 hover:bg-bg-surface  ${
                 activeSectionId === s.id
-                  ? ` text-text-primary  ${theme.id === "romance" ? "border-b-2 border-accent-primary" : "border-b-2"}`
+                  ? ` text-text-primary  ${theme.classes.tabActive}`
                   : "text-text-secondary border-transparent"
               }`}
             >

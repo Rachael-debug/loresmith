@@ -138,6 +138,8 @@ export interface ThemeClasses {
   worldPickerSelect: string;
   /** Background of input-like boxes (selects, editors). */
   inputSurface: string;
+  /** Extra classes on the active tab in horizontal tab bars. */
+  tabActive: string;
 }
 
 // ----- Full theme definition ----------------------------------------------------------
@@ -261,6 +263,7 @@ export const darkFantasyTheme: Theme = {
     accentLabel: "text-text-secondary",
     worldPickerSelect: "text-text-primary text-xs",
     inputSurface: "bg-bg-surface",
+    tabActive: "border-b-2",
   },
 };
 
@@ -379,6 +382,7 @@ export const romanceTheme: Theme = {
     accentLabel: "text-text-secondary",
     worldPickerSelect: "text-text-onAccent italic",
     inputSurface: "bg-bg-surface",
+    tabActive: "border-b-2 border-accent-primary",
   },
 };
 
@@ -490,6 +494,7 @@ export const literaryHistoricalTheme: Theme = {
     accentLabel: "text-accent-primary",
     worldPickerSelect: "text-text-onAccent italic text-white",
     inputSurface: "bg-bg-surface-alt",
+    tabActive: "border-b-2",
   },
 };
 
