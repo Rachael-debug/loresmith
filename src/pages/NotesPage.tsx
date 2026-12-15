@@ -47,14 +47,6 @@ export function NotesPage() {
 
   console.log(entitiesToReview);
 
-  //   useEffect(()=>{
-  //     if(activeFilter === "all"){
-  //         setFilteredNotes(entitiesToReview)
-  //     } else{
-  //         setFilteredNotes(entitiesToReview.filter((type) => type.entityType === activeFilter))
-  //     }
-
-  //   }, [activeFilter])
 
   async function handleEdit(note: WorldNote, newContent: string) {
     if (!currentWorldId) return;
@@ -92,11 +84,6 @@ export function NotesPage() {
     return matchesFilter;
   });
 
-  // const filter = {
-  //     label: theme.vocabulary.entityLabelsPlural[activeFilter as keyof typeof theme.vocabulary.entityLabelsPlural] || "All",
-  //     value: activeFilter,
-
-  // }
   type FilterOption = {
     label: string;
     value: AnyEntity["type"] | "all";

@@ -30,14 +30,6 @@ export function HomePage() {
     navigate(`/world/${world.id}/all`);
   }
 
-//   async function handleCreate(e: FormEvent) {
-//     e.preventDefault();
-//     if (!name.trim()) return;
-//     await createWorld(name.trim(), newWorldTheme);
-//     setName('');
-//     setShowForm(false);
-//     navigate('/world/characters');
-//   }
 
   return (
     <div className="home min-h-screen bg-shell-bg p-7 text-shell-text">
@@ -51,20 +43,6 @@ export function HomePage() {
         </button>
       </div>
 
-      {/* {showForm && (
-        <form onSubmit={handleCreate} className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-shell-border bg-shell-surface p-4">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="World name" autoFocus className="rounded-md border border-shell-border bg-shell-card px-2 py-1.5 text-shell-text" />
-          <div className="flex gap-1">
-            {themeIds.map((id) => (
-              <button key={id} type="button" onClick={() => setNewWorldTheme(id)}
-                className={`rounded-md border px-2 py-1 text-xs ${newWorldTheme === id ? 'border-shell-accent text-shell-text' : 'border-shell-border text-shell-text-secondary'}`}>
-                {themes[id].name}
-              </button>
-            ))}
-          </div>
-          <button type="submit" className="rounded-md bg-shell-accent px-3 py-1.5 text-shell-bg">Create</button>
-        </form>
-      )} */}
 
       <div className=" flex items-center gap-3 section-label mt-8 text-[10px] uppercase tracking-widest text-shell-text-secondary/60">Your worlds · {worlds.length} <hr /></div>
       <div className="mt-3 grid md:grid-cols-3 grid-cols-1 gap-3">

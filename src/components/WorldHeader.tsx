@@ -13,13 +13,6 @@ export function WorldHeader() {
   } = useWorldStore();
 
 
-  //   async function handleCreate(e: FormEvent) {
-  //     e.preventDefault();
-  //     if (!name.trim()) return;
-  //     await createWorld(name.trim(), newWorldTheme);
-  //     setName('');
-  //     setShowForm(false);
-  //   }
 
   return (
     <div className="flex flex-col  justify-between gap-2 bg-bg-surface  pt-4">
@@ -60,7 +53,6 @@ export function WorldHeader() {
             onChange={(e) => {
               const nextWorldId = e.target.value;
               setCurrentWorldId(nextWorldId);
-              // const pathTail = location.pathname.split("/").slice(3).join("/") || "all";
               navigate(`/world/${nextWorldId}`);
             }}
             className={` w-full focus:outline-0 font-display text-text-onAccent text-sm ${theme.classes.worldPickerSelect}`}
@@ -73,27 +65,8 @@ export function WorldHeader() {
           </select>
         </div>
 
-        {/* {currentWorld && (
-          <select
-            value={currentWorld.themeId}
-            onChange={(e) =>
-              setWorldTheme(currentWorld.id, e.target.value as ThemeId)
-            }
-            title="Change this world's theme"
-            className="rounded-md border border-border bg-bg-card px-2 py-1 text-sm text-text-secondary"
-          >
-            {themeIds.map((id) => (
-              <option key={id} value={id}>
-                {themes[id].name}
-              </option>
-            ))}
-          </select>
-        )} */}
       </div>
 
-      {/* <button className="rounded-md border border-border bg-bg-surface px-3 py-1.5 text-text-primary">
-        + New {theme.vocabulary.worldLabel.toLowerCase()}
-      </button> */}
 
     </div>
   );
