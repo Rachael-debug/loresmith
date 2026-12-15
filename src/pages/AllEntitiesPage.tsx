@@ -39,7 +39,7 @@ export default function AllEntitiesPage() {
         >
           {/* <button
           onClick={() => setShowForm((s) => !s)}
-          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.id === "literary-historical" ? "text-white" : ""} `}
+          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.classes.inverseText} `}
         >
           + Add {theme.vocabulary.entityLabels.character.toLowerCase()}
         </button> */}
@@ -52,9 +52,9 @@ export default function AllEntitiesPage() {
             <div>
               <div className="flex justify-between mb-2">
                 <p
-                  className={`flex items-center gap-1 font-display  ${theme.id === "romance" ? "italic text-sm before:content-[''] before:inline-block before:w-4 before:h-px before:bg-border after:content-[''] after:inline-block after:w-4 after:h-px after:bg-border" : "uppercase tracking-widest text-[10px]"}`}
+                  className={`flex items-center gap-1 font-display  ${theme.classes.listHeading}`}
                 >
-                  {theme.id === "dark-fantasy" && (
+                  {theme.shape.decorative === "ornate" && (
                     <span className="before:content-['✦'] before:text-[8px] before:text-amber-500 before:mr-1"></span>
                   )}
                   {theme.vocabulary.entityLabelsPlural.character}
@@ -68,10 +68,10 @@ export default function AllEntitiesPage() {
                   see all
                 </p>
               </div>
-              {theme.id === "dark-fantasy" && (
+              {theme.shape.decorative === "ornate" && (
                 <hr className="border-border mb-2" />
               )}
-              {theme.id === "literary-historical" && (
+              {theme.shape.decorative === "ledger" && (
                 <>
                   <hr className="border-black border-[1.5px] mb-0.5" />{" "}
                   <hr className="border-border border mb-2" />
@@ -125,9 +125,9 @@ export default function AllEntitiesPage() {
             <div>
               <div className="flex justify-between mb-2">
                 <p
-                  className={`flex items-center gap-1 font-display  ${theme.id === "romance" ? "italic text-sm before:content-[''] before:inline-block before:w-4 before:h-px before:bg-border after:content-[''] after:inline-block after:w-4 after:h-px after:bg-border" : "uppercase tracking-widest text-[10px]"}`}
+                  className={`flex items-center gap-1 font-display  ${theme.classes.listHeading}`}
                 >
-                  {theme.id === "dark-fantasy" && (
+                  {theme.shape.decorative === "ornate" && (
                     <span className="before:content-['✦'] before:text-[8px] before:text-amber-500 before:mr-1"></span>
                   )}
                   {theme.vocabulary.entityLabelsPlural.location}
@@ -139,10 +139,10 @@ export default function AllEntitiesPage() {
                   see all
                 </p>
               </div>
-              {theme.id === "dark-fantasy" && (
+              {theme.shape.decorative === "ornate" && (
                 <hr className="border-border mb-2" />
               )}
-              {theme.id === "literary-historical" && (
+              {theme.shape.decorative === "ledger" && (
                 <>
                   <hr className="border-black border-[1.5px] mb-0.5" />{" "}
                   <hr className="border-border border mb-2" />

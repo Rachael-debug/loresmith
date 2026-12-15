@@ -140,6 +140,8 @@ export interface ThemeClasses {
   inputSurface: string;
   /** Extra classes on the active tab in horizontal tab bars. */
   tabActive: string;
+  /** Heading above each group on the All Entities page. */
+  listHeading: string;
 }
 
 // ----- Full theme definition ----------------------------------------------------------
@@ -264,6 +266,7 @@ export const darkFantasyTheme: Theme = {
     worldPickerSelect: "text-text-primary text-xs",
     inputSurface: "bg-bg-surface",
     tabActive: "border-b-2",
+    listHeading: "uppercase tracking-widest text-[10px]",
   },
 };
 
@@ -383,6 +386,7 @@ export const romanceTheme: Theme = {
     worldPickerSelect: "text-text-onAccent italic",
     inputSurface: "bg-bg-surface",
     tabActive: "border-b-2 border-accent-primary",
+    listHeading: "italic text-sm before:content-[''] before:inline-block before:w-4 before:h-px before:bg-border after:content-[''] after:inline-block after:w-4 after:h-px after:bg-border",
   },
 };
 
@@ -495,6 +499,7 @@ export const literaryHistoricalTheme: Theme = {
     worldPickerSelect: "text-text-onAccent italic text-white",
     inputSurface: "bg-bg-surface-alt",
     tabActive: "border-b-2",
+    listHeading: "uppercase tracking-widest text-[10px]",
   },
 };
 
