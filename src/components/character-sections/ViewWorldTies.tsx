@@ -2,11 +2,11 @@ import type { Relationship } from "../../types/entities";
 import type { ViewSectionProps } from "./types";
 import { deleteRelationship } from "../../db/entities";
 import { useRelationships, useWorldEntities } from "../../shared/hooks/useWorldEntities";
-import { useWorldStore } from "../../store/worldStore";
 import { getInitials } from "../../utils/utils";
+import { useCurrentWorldId } from "../../shared/hooks/useCurrentWorldId";
 
 export function ViewWorldTies({ draft }: ViewSectionProps) {
-  const worldId = useWorldStore((s) => s.currentWorldId);
+  const worldId = useCurrentWorldId();
   const [allRelationships, reloadRelationships] = useRelationships(worldId);
   const [allEntities] = useWorldEntities(worldId);
   const relationships = draft.id

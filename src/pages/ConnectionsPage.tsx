@@ -8,6 +8,7 @@ import type { Relationship } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
 import WorldNav from "../components/WorldNav";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 const RELATIONSHIP_TYPES: Relationship["relationshipType"][] = [
   "family",
@@ -25,7 +26,7 @@ const RELATIONSHIP_TYPES: Relationship["relationshipType"][] = [
 
 export function ConnectionsPage() {
   const { theme } = useTheme();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [entities] = useWorldEntities(currentWorldId);
   const [relationships, reloadRelationships] = useRelationships(currentWorldId);
   const [sourceId, setSourceId] = useState("");

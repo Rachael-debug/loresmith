@@ -7,6 +7,7 @@ import { MultiEdge } from '../components/MultiEdge';
 import { useWorldStore } from '../store/worldStore';
 import WorldNav from '../components/WorldNav';
 import { useTheme } from '../theme/theme';
+import { useCurrentWorldId } from '../shared/hooks/useCurrentWorldId';
 
 function layoutNodes(entities: AnyEntity[]): Node[] {
   const columnByType: Record<string, number> = {
@@ -68,7 +69,7 @@ function toEdges(relationships: Relationship[]): Edge[] {
 
 export function GraphPage() {
   const { theme } = useTheme();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [entities] = useWorldEntities(currentWorldId);
   const [relationships] = useRelationships(currentWorldId);
 

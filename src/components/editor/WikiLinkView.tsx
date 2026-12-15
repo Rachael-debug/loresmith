@@ -1,7 +1,7 @@
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { useNavigate } from 'react-router-dom';
 import { useEntityLookup } from './entityLookup';
-import { useWorldStore } from '../../store/worldStore';
+import { useCurrentWorldId } from '../../shared/hooks/useCurrentWorldId';
 
 // const ROUTE_BY_TYPE: Record<string, string> = {
 //   character: '/characters',
@@ -14,7 +14,7 @@ export function WikiLinkView({ node }: NodeViewProps) {
   const { entitiesByName } = useEntityLookup();
   const label = node.attrs.label as string;
   const target = entitiesByName.get(label.toLowerCase());
-  const worldId = useWorldStore((s) => s.currentWorldId);
+  const worldId = useCurrentWorldId();
 
   return (
     <NodeViewWrapper as="span">

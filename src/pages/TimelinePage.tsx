@@ -6,10 +6,11 @@ import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
 import WorldNav from "../components/WorldNav";
 import { EmptyBox } from "../components/EmptyBox";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export function TimelinePage() {
   const { theme } = useTheme();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [events, reloadEvents] = useEntitiesOfType<WorldEvent>(currentWorldId, "event");
   const [characters] = useEntitiesOfType<Character>(currentWorldId, "character");
   const [locations] = useEntitiesOfType<Location>(currentWorldId, "location");

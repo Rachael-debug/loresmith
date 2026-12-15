@@ -12,10 +12,11 @@ import { EmptyBox } from "../components/EmptyBox";
 import IndividualLocation from "../components/individualLocation";
 import { IconX } from "@tabler/icons-react";
 import { useNavigate } from "react-router-dom";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export function LocationListPage() {
   const { theme } = useTheme();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [locations, reloadLocations] = useEntitiesOfType<Location>(currentWorldId, "location");
   const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedLocation, setSelectedLocation] = useState<Location>();

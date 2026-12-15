@@ -3,8 +3,8 @@ import { useTheme } from "../../theme/theme";
 import type { Faction } from "../../types/entities";
 import { Field } from "../character-sections/Field";
 import type { SectionProps } from "./types";
-import { useParams } from "react-router-dom";
 import { useEntitiesOfType } from "../../shared/hooks/useWorldEntities";
+import { useCurrentWorldId } from "../../shared/hooks/useCurrentWorldId";
 
 export function InhabitantsSection({ draft, onChange }: SectionProps) {
   const updateInhabitants = (
@@ -15,7 +15,7 @@ export function InhabitantsSection({ draft, onChange }: SectionProps) {
   };
 
   const [selectedFactionId, setSelectedFactionId] = useState("");
-  const { worldId } = useParams<{ worldId: string }>();
+  const worldId = useCurrentWorldId();
   const [factions] = useEntitiesOfType<Faction>(worldId, "faction");
 
   const factionsPresent = Array.isArray(draft.inhabitants?.factionsPresent)

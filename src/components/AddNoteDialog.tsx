@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { updateCharacter, updateLocation } from "../db/entities";
 import { RichTextEditor } from "./editor/RichTextEditor";
-import { useWorldStore } from "../store/worldStore";
 import { useWorldEntities } from "../shared/hooks/useWorldEntities";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 type NoteKind = "writerNotes" | "pinnedNote" | "secret";
 
@@ -17,7 +17,7 @@ export default function AddNote({
   const [noteKind, setNoteKind] = useState<NoteKind>("writerNotes");
   const [secretKey, setSecretKey] = useState("secret");
   const [content, setContent] = useState("");
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [allEntities] = useWorldEntities(currentWorldId);
 
   // Until the user picks one, the first entity is selected.

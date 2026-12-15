@@ -32,12 +32,11 @@ import { AuthProvider } from "./auth/AuthProvider";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import AuthPage from "./pages/AuthPage";
+import { useCurrentWorldId } from "./shared/hooks/useCurrentWorldId";
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const { theme } = useTheme();
-  const { worldId } = useParams<{ worldId: string }>();
-  const storeWorldId = useWorldStore((s) => s.currentWorldId);
-  const selectedWorldId = worldId ?? storeWorldId;
+  const selectedWorldId = useCurrentWorldId();
   const linkClasses = ({ isActive }: { isActive: boolean }) => {
     if (theme.shape.pillNav) {
       return `rounded-full px-3 py-1 font-body transition-colors ${isActive ? "bg-accent-primary text-bg-base" : "text-text-secondary"}`;

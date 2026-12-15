@@ -11,11 +11,12 @@ import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { useNavigate } from "react-router-dom";
 import IndividualCharacter from "../components/individualCharacter";
 import IndividualLocation from "../components/individualLocation";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export default function AllEntitiesPage() {
   const { theme } = useTheme();
   const navigate = useNavigate();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedCharacter, setSelectedCharacter] = useState<Character>();
   const [selectedLocation, setSelectedLocation] = useState<Location>();

@@ -16,6 +16,7 @@ import * as Switch from "@radix-ui/react-switch";
 import WorldNav, { MobileNavigationTrigger } from "../components/WorldNav";
 import IndividualNote from "../components/individualNote";
 import AddNote from "../components/AddNoteDialog";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 
 const NO_NOTES: WorldNote[] = [];
@@ -25,7 +26,7 @@ function formatUpdatedAt(updatedAt: number) {
 }
 
 export function NotesPage() {
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [entitiesToReview, reloadNotes] = useWorldQuery(currentWorldId, getWorldNotes, NO_NOTES);
   const [activeFilter, setActiveFilter] = useState<AnyEntity["type"] | "all">(

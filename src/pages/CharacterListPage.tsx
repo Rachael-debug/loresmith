@@ -12,11 +12,12 @@ import { EmptyBox } from "../components/EmptyBox";
 import IndividualCharacter from "../components/individualCharacter";
 import { IconX } from "@tabler/icons-react";
 import { useNavigate } from "react-router-dom";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export function CharacterListPage() {
   const { theme } = useTheme();
   const navigate = useNavigate();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [characters, reloadCharacters] = useEntitiesOfType<Character>(currentWorldId, "character");
   const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedCharacter, setSelectedCharacter] = useState<Character>();

@@ -9,10 +9,11 @@ import { RichTextView } from "../components/editor/RichTextView";
 import { useWorldStore } from "../store/worldStore";
 import WorldNav from "../components/WorldNav";
 import { EmptyBox } from "../components/EmptyBox";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export function FactionListPage() {
   const { theme } = useTheme();
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [factions, reloadFactions] = useEntitiesOfType<Faction>(currentWorldId, "faction");
   const [showForm, setShowForm] = useState(false);
   const [factionType, setFactionType] = useState<string>("");

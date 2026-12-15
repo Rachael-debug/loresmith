@@ -7,6 +7,7 @@ import type { Character } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { IconChevronLeft } from "@tabler/icons-react";
 import { MobileNavigationTrigger } from "../components/WorldNav";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 // Keyed on the route id so that going from /:id to /new (or to another id)
 // mounts a fresh editor instead of keeping the previous draft.
@@ -16,10 +17,9 @@ export function CharacterEditorPage() {
 }
 
 function CharacterEditor() {
-  const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
+  const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
-  const storeWorldId = useWorldStore((s) => s.currentWorldId);
-  const currentWorldId = worldId ?? storeWorldId;
+  const currentWorldId = useCurrentWorldId();
   const [draft, setDraft] = useState<Partial<Character>>({ status: "alive" });
   const [activeSectionId, setActiveSectionId] = useState(
     CHARACTER_SECTIONS[0].id,

@@ -10,13 +10,14 @@ import DeleteDialog from "../components/DeleteDialog";
 import { useWorldStore } from "../store/worldStore";
 import { VIEW_CHARACTER_SECTIONS } from "../components/character-sections";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 export default function ViewCharacterPage() {
   const { id } = useParams<{ id?: string; worldId?: string }>();
   const [character, setCharacter] = useState<Character>();
   const navigate = useNavigate();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const currentWorldId = useCurrentWorldId();
   const [activeSectionId, setActiveSectionId] = useState(
     VIEW_CHARACTER_SECTIONS[0].id,
   );

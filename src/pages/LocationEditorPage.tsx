@@ -9,6 +9,7 @@ import { createLocation, getEntity, updateLocation } from "../db/entities";
 import { useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { MobileNavigationTrigger } from "../components/WorldNav";
+import { useCurrentWorldId } from "../shared/hooks/useCurrentWorldId";
 
 // Keyed on the route id so that going from /:id to /new (or to another id)
 // mounts a fresh editor instead of keeping the previous draft.
@@ -18,10 +19,9 @@ export function LocationEditorPage() {
 }
 
 function LocationEditor() {
-  const { id, worldId } = useParams<{ id?: string; worldId?: string }>();
+  const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
-  const storeWorldId = useWorldStore((s) => s.currentWorldId);
-  const currentWorldId = worldId ?? storeWorldId;
+  const currentWorldId = useCurrentWorldId();
   const { theme } = useTheme();
   const sections = LOCATION_SECTIONS_BY_THEME[theme.id];
   const [activeSectionId, setActiveSectionId] = useState(
