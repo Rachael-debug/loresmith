@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { getEntitiesByType, getAllEntities, getRelationships, createRelationship, deleteRelationship } from '../../db/entities';
+import { useState } from 'react';
+import { createRelationship, deleteRelationship } from '../../db/entities';
+import { useEntitiesOfType, useRelationships, useWorldEntities } from '../../shared/hooks/useWorldEntities';
 import type { SectionProps } from './types';
-import type { Faction, Location, AnyEntity, Relationship } from '../../types/entities';
+import type { AnyEntity, Faction, Location, Relationship } from '../../types/entities';
 
 const LOCATION_RELATIONSHIP_TYPES: Relationship['relationshipType'][] = ['member_of', 'located_in', 'owns', 'controls', 'custom'];
 const CHARACTER_RELATIONSHIP_TYPES: Relationship['relationshipType'][] = ['family', 'rival', 'ally', 'romantic', 'mentor', 'enemy', 'custom'];
@@ -47,24 +48,13 @@ function AddTieControl({ options, relationshipTypes, onAdd }: {
 }
 
 export function WorldTiesSection({ draft, onChange, characterId, worldId }: SectionProps) {
-  const [factions, setFactions] = useState<Faction[]>([]);
-  const [locations, setLocations] = useState<Location[]>([]);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
-
-  useEffect(() => {
-    if (!worldId) return;
-    getEntitiesByType<Faction>(worldId, 'faction').then(setFactions);
-    getEntitiesByType<Location>(worldId, 'location').then(setLocations);
-    getAllEntities(worldId).then(setAllEntities);
-    refreshRelationships();
-  }, [worldId, characterId]);
-
-  async function refreshRelationships() {
-    if (!characterId || !worldId) return;
-    const all = await getRelationships(worldId);
-    setRelationships(all.filter((r) => r.sourceId === characterId || r.targetId === characterId));
-  }
+  const [factions] = useEntitiesOfType<Faction>(worldId, 'faction');
+  const [locations] = useEntitiesOfType<Location>(worldId, 'location');
+  const [allEntities] = useWorldEntities(worldId);
+  const [allRelationships, reloadRelationships] = useRelationships(worldId);
+  const relationships = characterId
+    ? allRelationships.filter((r) => r.sourceId === characterId || r.targetId === characterId)
+    : [];
 
   function nameOf(id: string) {
     return allEntities.find((e) => e.id === id)?.name ?? '?';
@@ -85,12 +75,12 @@ export function WorldTiesSection({ draft, onChange, characterId, worldId }: Sect
   async function handleLink(targetId: string, targetType: AnyEntity['type'], relationshipType: Relationship['relationshipType'], label?: string) {
     if (!characterId) return;
     await createRelationship(worldId, { sourceId: characterId, sourceType: 'character', targetId, targetType, relationshipType, label });
-    await refreshRelationships();
+    await reloadRelationships();
   }
 
   async function handleUnlink(id: string) {
     await deleteRelationship(id);
-    await refreshRelationships();
+    await reloadRelationships();
   }
 
   const selectClasses = 'rounded-sm border focus:outline-1 border-border bg-bg-surface px-2 py-1.5 text-text-primary';

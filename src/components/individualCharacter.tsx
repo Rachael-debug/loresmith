@@ -1,5 +1,4 @@
 import type {
-  AnyEntity,
   Character,
   Faction,
   Location,
@@ -9,12 +8,8 @@ import { useTheme } from "../theme/theme";
 import { RichTextView } from "./editor/RichTextView";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import {
-  deleteRelationship,
-  getAllEntities,
-  getEntity,
-  getRelationships,
-} from "../db/entities";
+import { deleteRelationship, getEntity } from "../db/entities";
+import { useRelationships, useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { IconPinFilled } from "@tabler/icons-react";
 import DeleteDialog from "./DeleteDialog";
 import { getInitials } from "../utils/utils";
@@ -30,17 +25,14 @@ export default function IndividualCharacter({
 }) {
   const { theme } = useTheme();
   const navigate = useNavigate();
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
+  const [allRelationships, reloadRelationships] = useRelationships(worldId);
+  const [allEntities] = useWorldEntities(worldId);
+  const relationships = allRelationships.filter(
+    (r) => r.sourceId === character.id || r.targetId === character.id,
+  );
   const [faction, setFaction] = useState<Faction>();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [homeLocation, setHomeLocation] = useState<Location>();
-
-  useEffect(() => {
-    if (!worldId) return;
-    getAllEntities(worldId).then(setAllEntities);
-    refreshRelationships();
-  }, [character.id, worldId]);
 
   useEffect(() => {
     if (!character.factionId) return;
@@ -56,16 +48,6 @@ export default function IndividualCharacter({
     });
   }, [character.homeLocationId]);
 
-  async function refreshRelationships() {
-    if (!character.id || !worldId) return;
-    const all = await getRelationships(worldId);
-    setRelationships(
-      all.filter(
-        (r) => r.sourceId === character.id || r.targetId === character.id,
-      ),
-    );
-  }
-
   function nameOf(id: string) {
     return allEntities.find((e) => e.id === id)?.name ?? "?";
   }
@@ -77,7 +59,7 @@ export default function IndividualCharacter({
 
   async function handleUnlink(id: string) {
     await deleteRelationship(id);
-    await refreshRelationships();
+    await reloadRelationships();
   }
 
   async function confirmDelete() {

@@ -8,8 +8,8 @@ import type {
   // Relationship,
 } from "../types/entities";
 import { RichTextView } from "./editor/RichTextView";
-import { useState, useEffect } from "react";
-import { fetchBoundCharacters } from "../db/entities";
+import { useState } from "react";
+import { useEntitiesOfType } from "../shared/hooks/useWorldEntities";
 import { getInitials } from "../utils/utils";
 import DeleteDialog from "./DeleteDialog";
 
@@ -25,13 +25,9 @@ export default function IndividualLocation({
   const { theme } = useTheme();
   const navigate = useNavigate();
 
-  const [boundCharacters, setBoundCharacters] = useState<Character[]>([]);
+  const [characters] = useEntitiesOfType<Character>(worldId, "character");
+  const boundCharacters = characters.filter((c) => c.homeLocationId === location.id);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-
-  useEffect(() => {
-    if (!worldId) return;
-    fetchBoundCharacters(location.id, worldId).then(setBoundCharacters);
-  }, [location.id, worldId]);
 
   async function confirmDelete() {
     if (!handleDelete) return;

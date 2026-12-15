@@ -426,8 +426,3 @@ export async function deleteEntity(id: string): Promise<void> {
     await db.entities.delete(id);
   });
 }
-
-export async function fetchBoundCharacters(locationId: string, worldId: string): Promise<Character[]> {
-  const allCharacters = await getEntitiesByType<Character>(worldId, 'character');
-  return allCharacters.filter((char) => char.homeLocationId === locationId);
-}

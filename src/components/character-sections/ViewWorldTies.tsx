@@ -1,20 +1,17 @@
-import { useEffect, useState } from "react";
-import type { AnyEntity, Relationship } from "../../types/entities";
+import type { Relationship } from "../../types/entities";
 import type { ViewSectionProps } from "./types";
-import { deleteRelationship, getAllEntities, getRelationships } from "../../db/entities";
+import { deleteRelationship } from "../../db/entities";
+import { useRelationships, useWorldEntities } from "../../shared/hooks/useWorldEntities";
 import { useWorldStore } from "../../store/worldStore";
 import { getInitials } from "../../utils/utils";
 
 export function ViewWorldTies({ draft }: ViewSectionProps) {
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const worldId = useWorldStore((s) => s.currentWorldId);
-
-  useEffect(() => {
-    if (!worldId) return;
-    getAllEntities(worldId).then(setAllEntities);
-    refreshRelationships();
-  }, [draft.id, worldId]);
+  const [allRelationships, reloadRelationships] = useRelationships(worldId);
+  const [allEntities] = useWorldEntities(worldId);
+  const relationships = draft.id
+    ? allRelationships.filter((r) => r.sourceId === draft.id || r.targetId === draft.id)
+    : [];
 
   function nameOf(id: string) {
     return allEntities.find((e) => e.id === id)?.name ?? "?";
@@ -24,17 +21,10 @@ export function ViewWorldTies({ draft }: ViewSectionProps) {
       ? r.label
       : r.relationshipType;
   }
-  async function refreshRelationships() {
-    if (!draft.id || !worldId) return;
-    const all = await getRelationships(worldId);
-    setRelationships(
-      all.filter((r) => r.sourceId === draft.id || r.targetId === draft.id),
-    );
-  }
 
   async function handleUnlink(id: string) {
       await deleteRelationship(id);
-      await refreshRelationships();
+      await reloadRelationships();
     }
 
   console.log("relationships", relationships);
