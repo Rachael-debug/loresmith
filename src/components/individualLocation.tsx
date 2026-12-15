@@ -1,17 +1,62 @@
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../theme/theme";
-import type {
-  // AnyEntity,
-  Character,
-  // Faction,
-  Location,
-  // Relationship,
-} from "../types/entities";
+import type { Character, Location, ThemeId } from "../types/entities";
 import { RichTextView } from "./editor/RichTextView";
 import { useState } from "react";
 import { useEntitiesOfType } from "../shared/hooks/useWorldEntities";
 import { getInitials } from "../utils/utils";
 import DeleteDialog from "./DeleteDialog";
+
+interface DetailRow {
+  label: string;
+  value: (location: Location) => string | undefined;
+  /** Text shown before the value, e.g. "~" for an approximate population. */
+  prefix?: string;
+}
+
+const region = (label: string): DetailRow => ({ label, value: (l) => l.region });
+const owner = (label: string): DetailRow => ({ label, value: (l) => l.ownedBy });
+const era: DetailRow = { label: "Era", value: (l) => l.history?.era };
+
+/** Per-theme copy and detail rows for the location side panel. */
+const PANEL_BY_THEME: Record<
+  ThemeId,
+  { summaryTitle: string; detailsTitle: string; associationsTitle: string; detailRows: DetailRow[] }
+> = {
+  "dark-fantasy": {
+    summaryTitle: "Chronicle",
+    detailsTitle: "Inscriptions",
+    associationsTitle: "Bound Souls and Order",
+    detailRows: [
+      { label: "Souls Within", value: (l) => l.population, prefix: "~" },
+      region("Region"),
+      owner("Ruled by"),
+      era,
+    ],
+  },
+  romance: {
+    summaryTitle: "Portrait",
+    detailsTitle: "Details",
+    associationsTitle: "Hearts & Connections",
+    detailRows: [
+      region("Town/City"),
+      owner("Owned by"),
+      era,
+      { label: "Romantic Role", value: (l) => l.romanticRole?.role },
+    ],
+  },
+  "literary-historical": {
+    summaryTitle: "Location précis",
+    detailsTitle: "Register",
+    associationsTitle: "Associations & Institutions",
+    detailRows: [
+      region("City"),
+      owner("Ownership"),
+      { label: "Period", value: (l) => l.society?.period },
+      { label: "Social Class", value: (l) => l.society?.socialClass },
+    ],
+  },
+};
 
 export default function IndividualLocation({
   location,
@@ -23,6 +68,7 @@ export default function IndividualLocation({
   worldId: string | null;
 }) {
   const { theme } = useTheme();
+  const panel = PANEL_BY_THEME[theme.id];
   const navigate = useNavigate();
 
   const [characters] = useEntitiesOfType<Character>(worldId, "character");
@@ -50,11 +96,7 @@ export default function IndividualLocation({
         </div>
       </div>
       <div className="panelmain pb-20">
-        <h5>
-          {theme.id === "dark-fantasy" && "Chronicle"}
-          {theme.id === "romance" && "Portrait"}
-          {theme.id === "literary-historical" && "Location précis"}
-        </h5>
+        <h5>{panel.summaryTitle}</h5>
         <hr />
         {location.description && (
           <RichTextView
@@ -62,71 +104,18 @@ export default function IndividualLocation({
           />
         )}
         <div className="details">
-          <h5>
-            {theme.id === "dark-fantasy" && "Inscriptions"}
-            {theme.id === "romance" && "Details"}
-            {theme.id === "literary-historical" && "Register"}
-          </h5>
+          <h5>{panel.detailsTitle}</h5>
           <hr />
           <div className=" grid grid-cols-2 gap-2">
-            {theme.id === "dark-fantasy" && (
-              <div className="detail">
-                <h5>Souls Within</h5>
-                <p>~{location.population || "Unknown"}</p>
+            {panel.detailRows.map((row) => (
+              <div key={row.label} className="detail">
+                <h5>{row.label}</h5>
+                <p>{row.prefix}{row.value(location) || "Unknown"}</p>
               </div>
-            )}
-            <div className="detail">
-              <h5>
-                {theme.id === "dark-fantasy" && "Region"}
-                {theme.id === "romance" && "Town/City"}
-                {theme.id === "literary-historical" && "City"}
-              </h5>
-              <p>{location.region || "Unknown"}</p>
-            </div>
-
-            <div className="detail">
-              <h5>
-                {theme.id === "dark-fantasy" && "Ruled by"}
-                {theme.id === "romance" && "Owned by"}
-                {theme.id === "literary-historical" && "Ownership"}
-              </h5>
-              <p>{location.ownedBy || "Unknown"}</p>
-            </div>
-
-            {(theme.id === "dark-fantasy" || theme.id === "romance") && (
-              <div className="detail">
-                <h5>Era</h5>
-                <p>{location.history?.era || "Unknown"}</p>
-              </div>
-            )}
-
-            {theme.id === "romance" && (
-              <div className="detail">
-                <h5>Romantic Role</h5>
-                <p>{location.romanticRole?.role || "Unknown"}</p>
-              </div>
-            )}
-
-            {theme.id === "literary-historical" && (
-              <>
-                <div className="detail">
-                  <h5>Period</h5>
-                  <p>{location.society?.period || "Unknown"}</p>
-                </div>
-                <div className="detail">
-                  <h5>Social Class</h5>
-                  <p>{location.society?.socialClass || "Unknown"}</p>
-                </div>
-              </>
-            )}
+            ))}
           </div>
           <div className="details">
-            <h5>
-              {theme.id === "dark-fantasy" && "Bound Souls and Order"}
-              {theme.id === "romance" && "Hearts & Connections"}
-              {theme.id === "literary-historical" &&
-                "Associations & Institutions"}
-            </h5>
+            <h5>{panel.associationsTitle}</h5>
             <hr />
             {boundCharacters.length < 1 ? (
               <p>No characters bound to this location.</p>
