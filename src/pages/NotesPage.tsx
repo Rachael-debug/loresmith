@@ -45,7 +45,6 @@ export function NotesPage() {
     setSelectedNote(undefined);
   }
 
-  console.log(entitiesToReview);
 
 
   async function handleEdit(note: WorldNote, newContent: string) {

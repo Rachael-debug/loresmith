@@ -27,7 +27,6 @@ export function ViewWorldTies({ draft }: ViewSectionProps) {
       await reloadRelationships();
     }
 
-  console.log("relationships", relationships);
   return (
     <div className="details">
       <h5>Bonds</h5>
