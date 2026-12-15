@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import type { AnyEntity, Character } from "../types/entities";
-import { deleteEntity, getAllEntities, getEntity } from "../db/entities";
+import type { Character } from "../types/entities";
+import { deleteEntity, getEntity } from "../db/entities";
+import { useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { useTheme } from "../theme/theme";
 import WorldNav from "../components/WorldNav";
 import { useNavigate } from "react-router-dom";
@@ -15,7 +16,6 @@ export default function ViewCharacterPage() {
   const [character, setCharacter] = useState<Character>();
   const navigate = useNavigate();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
   const [activeSectionId, setActiveSectionId] = useState(
     VIEW_CHARACTER_SECTIONS[0].id,
@@ -26,16 +26,7 @@ export default function ViewCharacterPage() {
   );
 
   const { theme } = useTheme();
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    getAllEntities(currentWorldId).then((entities) => {
-      if (!cancelled) setAllEntities(entities);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
+  const [allEntities] = useWorldEntities(currentWorldId);
 
   useEffect(() => {
     if (id) {

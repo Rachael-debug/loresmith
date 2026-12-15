@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { getAllEntities, updateCharacter, updateLocation } from "../db/entities";
+import { useState } from "react";
+import { updateCharacter, updateLocation } from "../db/entities";
 import { RichTextEditor } from "./editor/RichTextEditor";
-import type { AnyEntity } from "../types/entities";
 import { useWorldStore } from "../store/worldStore";
+import { useWorldEntities } from "../shared/hooks/useWorldEntities";
 
 type NoteKind = "writerNotes" | "pinnedNote" | "secret";
 
@@ -13,28 +13,15 @@ export default function AddNote({
   onClose?: () => void;
   onCreated?: () => void;
 }) {
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
-  const [selectedEntityId, setSelectedEntityId] = useState("");
+  const [pickedEntityId, setSelectedEntityId] = useState("");
   const [noteKind, setNoteKind] = useState<NoteKind>("writerNotes");
   const [secretKey, setSecretKey] = useState("secret");
   const [content, setContent] = useState("");
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const [allEntities] = useWorldEntities(currentWorldId);
 
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    getAllEntities(currentWorldId).then((entities) => {
-      if (cancelled) return;
-      setAllEntities(entities);
-      if (entities.length > 0) {
-        setSelectedEntityId((prev) => prev || entities[0].id);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
-
+  // Until the user picks one, the first entity is selected.
+  const selectedEntityId = pickedEntityId || allEntities[0]?.id || "";
   const selectedEntity =
     allEntities.find((entity) => entity.id === selectedEntityId) ?? null;
 

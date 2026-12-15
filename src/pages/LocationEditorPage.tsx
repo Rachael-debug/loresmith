@@ -4,8 +4,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTheme } from "../theme/theme";
 import { LOCATION_SECTIONS_BY_THEME } from "../components/location-sections";
 import { useEffect, useRef, useState } from "react";
-import type { AnyEntity, Location } from "../types/entities";
-import { createLocation, getAllEntities, getEntity, updateLocation } from "../db/entities";
+import type { Location } from "../types/entities";
+import { createLocation, getEntity, updateLocation } from "../db/entities";
+import { useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { MobileNavigationTrigger } from "../components/WorldNav";
 
@@ -21,7 +22,6 @@ function LocationEditor() {
   const navigate = useNavigate();
   const storeWorldId = useWorldStore((s) => s.currentWorldId);
   const currentWorldId = worldId ?? storeWorldId;
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
   const { theme } = useTheme();
   const sections = LOCATION_SECTIONS_BY_THEME[theme.id];
   const [activeSectionId, setActiveSectionId] = useState(
@@ -29,16 +29,7 @@ function LocationEditor() {
   );
   const [draft, setDraft] = useState<Partial<Location>>({});
 
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    getAllEntities(currentWorldId).then((entities) => {
-      if (!cancelled) setAllEntities(entities);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
+  const [allEntities] = useWorldEntities(currentWorldId);
 
   const activeSection = sections.find((s) => s.id === activeSectionId) ?? sections[0];
   const ActiveComponent = activeSection.Component;

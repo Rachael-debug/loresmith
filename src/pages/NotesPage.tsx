@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
-import { getAllEntities, getWorldNotes, updateWorldNote } from "../db/entities";
+import { getWorldNotes, updateWorldNote } from "../db/entities";
+import { useWorldEntities, useWorldQuery } from "../shared/hooks/useWorldEntities";
+import { useResetOnChange } from "../shared/hooks/useResetOnChange";
 import type { AnyEntity } from "../types/entities";
 import { useWorldStore } from "../store/worldStore";
 import type { WorldNote } from "../db/entities";
@@ -16,22 +18,16 @@ import IndividualNote from "../components/individualNote";
 import AddNote from "../components/AddNoteDialog";
 
 
-async function loadNotesData(worldId: string) {
-  const [entities, notes] = await Promise.all([
-    getAllEntities(worldId),
-    getWorldNotes(worldId),
-  ]);
-  return { entities, notes };
-}
+const NO_NOTES: WorldNote[] = [];
 
 function formatUpdatedAt(updatedAt: number) {
   return formatDistanceToNow(new Date(updatedAt), { addSuffix: true });
 }
 
 export function NotesPage() {
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
-  const [entitiesToReview, setEntitiesToReview] = useState<WorldNote[]>([]);
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
+  const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
+  const [entitiesToReview, reloadNotes] = useWorldQuery(currentWorldId, getWorldNotes, NO_NOTES);
   const [activeFilter, setActiveFilter] = useState<AnyEntity["type"] | "all">(
     "all",
   );
@@ -41,26 +37,12 @@ export function NotesPage() {
   const [selectedNote, setSelectedNote] = useState<WorldNote>();
   const [showAddConfirm, setShowAddConfirm] = useState(false);
 
-  async function refresh(worldId: string) {
-    const { entities, notes } = await loadNotesData(worldId);
-    setAllEntities(entities);
-    setSelectedNote(undefined);
-    setEntitiesToReview(notes);
-  }
+  useResetOnChange(currentWorldId, () => setSelectedNote(undefined));
 
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    loadNotesData(currentWorldId).then(({ entities, notes }) => {
-      if (cancelled) return;
-      setAllEntities(entities);
-      setSelectedNote(undefined);
-      setEntitiesToReview(notes);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
+  async function refresh() {
+    await Promise.all([reloadAllEntities(), reloadNotes()]);
+    setSelectedNote(undefined);
+  }
 
   console.log(entitiesToReview);
 
@@ -77,7 +59,7 @@ export function NotesPage() {
     if (!currentWorldId) return;
 
     await updateWorldNote(note, newContent);
-    await refresh(currentWorldId);
+    await refresh();
     const updatedNote = {
     ...note,
     content: newContent,
@@ -90,7 +72,7 @@ export function NotesPage() {
   async function handleDelete(note: WorldNote) {
     if (!currentWorldId) return;
     await updateWorldNote(note, "");
-    await refresh(currentWorldId);
+    await refresh();
   }
 
   const filteredNotes = entitiesToReview.filter((note) => {
@@ -267,7 +249,7 @@ export function NotesPage() {
           <AddNote
             onClose={() => setShowAddConfirm(false)}
             onCreated={() => {
-              if (currentWorldId) refresh(currentWorldId);
+              if (currentWorldId) refresh();
             }}
           />
         )
