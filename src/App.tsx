@@ -47,7 +47,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-2 px-4 py-4 text-sm ">
       <p
-        className={`text-[10px] tracking-[0.2em] uppercase font-body font-light ${theme.id === "literary-historical" ? "text-accent-primary" : "text-text-primary"}`}
+        className={`text-[10px] tracking-[0.2em] uppercase font-body font-light ${theme.classes.navHeading}`}
       >
         {theme.vocabulary.navOverviewLabel}
       </p>
@@ -74,7 +74,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       </NavLink>
 
       <p
-        className={`text-[10px] tracking-[0.2em] border-t pt-4  uppercase font-body font-light  ${theme.id === "literary-historical" ? "text-accent-primary border-accent-primary" : "text-text-primary border-border"}`}
+        className={`text-[10px] tracking-[0.2em] border-t pt-4  uppercase font-body font-light  ${theme.classes.navHeadingRuled}`}
       >
         {theme.vocabulary.navEntitiesLabel}
       </p>
@@ -173,7 +173,7 @@ function WorldShell() {
               onClick={() => setMobileSidebarOpen(false)}
             />
             <section
-              className={`sidebar flex z-40 flex-col h-screen transform transition-transform duration-200 md:static md:translate-x-0 md:flex ${theme.id === "romance" ? "border-t-4 border-accent-primary" : theme.id === "literary-historical" ? "border-t-4 border-accent-primary" : ""} ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+              className={`sidebar flex z-40 flex-col h-screen transform transition-transform duration-200 md:static md:translate-x-0 md:flex ${theme.classes.sidebar} ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
             >
               <WorldHeader />
               <Nav onNavigate={() => setMobileSidebarOpen(false)} />
@@ -181,7 +181,7 @@ function WorldShell() {
           </>
         )}
         <main
-          className={`border-l ${theme.id === "literary-historical" ? " border-l-4 border-accent-primary" : "border-border"}`}
+          className={`border-l ${theme.classes.mainPane}`}
         >
           <WorldNavMobileNavigationProvider
             onOpenNavigation={() => setMobileSidebarOpen(true)}

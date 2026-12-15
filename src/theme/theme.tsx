@@ -116,6 +116,14 @@ export interface ThemeClasses {
   sectionNavItemActive: string;
   /** Colour of small 'section X of Y' style eyebrow labels. */
   sectionEyebrow: string;
+  /** Sidebar nav section heading colour. */
+  navHeading: string;
+  /** Sidebar nav section heading that has a top rule. */
+  navHeadingRuled: string;
+  /** World sidebar accent (top rule on romance and literary). */
+  sidebar: string;
+  /** Left border of the main content pane next to the sidebar. */
+  mainPane: string;
 }
 
 // ----- Full theme definition ----------------------------------------------------------
@@ -228,6 +236,10 @@ export const darkFantasyTheme: Theme = {
     sectionNavItem: "border-l-2",
     sectionNavItemActive: "border-l-2",
     sectionEyebrow: "text-accent-secondary",
+    navHeading: "text-text-primary",
+    navHeadingRuled: "text-text-primary border-border",
+    sidebar: "",
+    mainPane: "border-border",
   },
 };
 
@@ -335,6 +347,10 @@ export const romanceTheme: Theme = {
     sectionNavItem: "border-r-2",
     sectionNavItemActive: "border-r-2 border-accent-primary",
     sectionEyebrow: "text-accent-primary",
+    navHeading: "text-text-primary",
+    navHeadingRuled: "text-text-primary border-border",
+    sidebar: "border-t-4 border-accent-primary",
+    mainPane: "border-border",
   },
 };
 
@@ -435,6 +451,10 @@ export const literaryHistoricalTheme: Theme = {
     sectionNavItem: "border-l-2",
     sectionNavItemActive: "border-l-2",
     sectionEyebrow: "text-accent-primary",
+    navHeading: "text-accent-primary",
+    navHeadingRuled: "text-accent-primary border-accent-primary",
+    sidebar: "border-t-4 border-accent-primary",
+    mainPane: "border-l-4 border-accent-primary",
   },
 };
 
