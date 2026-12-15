@@ -58,7 +58,7 @@ export function InhabitantsSection({ draft, onChange }: SectionProps) {
             Factions Present
           </span>
           <div
-            className={`rounded-sm border border-border ${theme.id === "literary-historical" ? "bg-bg-surface-alt" : "bg-bg-surface"} px-2 py-2 text-sm text-text-primary`}
+            className={`rounded-sm border border-border ${theme.classes.inputSurface} px-2 py-2 text-sm text-text-primary`}
           >
             <div className="mb-2 flex flex-wrap gap-2">
               {factionsPresent.map((faction) => (
@@ -75,7 +75,7 @@ export function InhabitantsSection({ draft, onChange }: SectionProps) {
             </div>
 
             <select
-              className={`w-full rounded-sm border border-border bg-bg-surface px-2 py-1 text-sm text-text-primary ${theme.id === "literary-historical" ? "bg-bg-surface-alt" : "bg-bg-surface"}`}
+              className={`w-full rounded-sm border border-border bg-bg-surface px-2 py-1 text-sm text-text-primary ${theme.classes.inputSurface}`}
               value={selectedFactionId}
               onChange={handleFactionSelect}
             >
