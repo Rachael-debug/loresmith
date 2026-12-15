@@ -3,6 +3,7 @@ import type {
   Faction,
   Location,
   Relationship,
+  ThemeId,
 } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { RichTextView } from "./editor/RichTextView";
@@ -13,6 +14,13 @@ import { useRelationships, useWorldEntities } from "../shared/hooks/useWorldEnti
 import { IconPinFilled } from "@tabler/icons-react";
 import DeleteDialog from "./DeleteDialog";
 import { getInitials } from "../utils/utils";
+
+/** Title of the description block in the character side panel. */
+const SUMMARY_TITLE_BY_THEME: Record<ThemeId, string> = {
+  "dark-fantasy": "Chronicle",
+  romance: "Portrait",
+  "literary-historical": "Character précis",
+};
 
 export default function IndividualCharacter({
   character,
@@ -83,11 +91,7 @@ export default function IndividualCharacter({
         </div>
       </div>
       <div className="panelmain pb-20">
-        <h5>
-          {theme.id === "dark-fantasy" && "Chronicle"}
-          {theme.id === "romance" && "Portrait"}
-          {theme.id === "literary-historical" && "Character précis"}
-        </h5>
+        <h5>{SUMMARY_TITLE_BY_THEME[theme.id]}</h5>
         <hr />
         {character.description && (
           <RichTextView content={character.description} />
