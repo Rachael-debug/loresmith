@@ -1,12 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
-import {
-  getEntitiesByType,
-  getAllEntities,
-  deleteEntity,
-} from "../db/entities";
-import type { Location, AnyEntity } from "../types/entities";
+import { deleteEntity } from "../db/entities";
+import { useEntitiesOfType, useWorldEntities } from "../shared/hooks/useWorldEntities";
+import { useResetOnChange } from "../shared/hooks/useResetOnChange";
+import type { Location } from "../types/entities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { RichTextView } from "../components/editor/RichTextView";
 import WorldNav from "../components/WorldNav";
@@ -18,26 +16,18 @@ import { useNavigate } from "react-router-dom";
 export function LocationListPage() {
   const { theme } = useTheme();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [locations, setLocations] = useState<Location[]>([]);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
+  const [locations, reloadLocations] = useEntitiesOfType<Location>(currentWorldId, "location");
+  const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedLocation, setSelectedLocation] = useState<Location>();
-   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
-  }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setLocations(await getEntitiesByType<Location>(worldId, "location"));
-    setAllEntities(await getAllEntities(worldId));
-    setSelectedLocation(undefined);
-  }
+  useResetOnChange(currentWorldId, () => setSelectedLocation(undefined));
+  const navigate = useNavigate();
 
 
   async function handleDelete(id: string) {
     if (!currentWorldId) return;
     await deleteEntity(id);
-    await refresh(currentWorldId);
+    await Promise.all([reloadLocations(), reloadAllEntities()]);
+    setSelectedLocation(undefined);
   }
 
   const currentWorld = useWorldStore(

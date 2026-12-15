@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useWorldStore } from "../store/worldStore";
 import { useTheme } from "../theme/theme";
-import type { AnyEntity, Character, Location } from "../types/entities";
-import { deleteEntity, getAllEntities } from "../db/entities";
+import type { Character, Location } from "../types/entities";
+import { deleteEntity } from "../db/entities";
+import { useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { RichTextView } from "../components/editor/RichTextView";
 import WorldNav from "../components/WorldNav";
 import { IconX } from "@tabler/icons-react";
@@ -15,17 +16,9 @@ export default function AllEntitiesPage() {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
+  const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedCharacter, setSelectedCharacter] = useState<Character>();
   const [selectedLocation, setSelectedLocation] = useState<Location>();
-
-  useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
-  }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setAllEntities(await getAllEntities(worldId));
-  }
   const currentWorld = useWorldStore(
     (s) => s.worlds.find((w) => w.id === currentWorldId) ?? null,
   );
@@ -33,7 +26,7 @@ export default function AllEntitiesPage() {
   async function handleDelete(id: string) {
     if (!currentWorldId) return;
     await deleteEntity(id);
-    await refresh(currentWorldId);
+    await reloadAllEntities();
   }
 
   return (

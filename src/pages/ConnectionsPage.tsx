@@ -1,11 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import {
-  getAllEntities,
-  getRelationships,
   createRelationship,
   deleteRelationship,
 } from "../db/entities";
-import type { AnyEntity, Relationship } from "../types/entities";
+import { useRelationships, useWorldEntities } from "../shared/hooks/useWorldEntities";
+import type { Relationship } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
 import WorldNav from "../components/WorldNav";
@@ -27,27 +26,13 @@ const RELATIONSHIP_TYPES: Relationship["relationshipType"][] = [
 export function ConnectionsPage() {
   const { theme } = useTheme();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [entities, setEntities] = useState<AnyEntity[]>([]);
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
+  const [entities] = useWorldEntities(currentWorldId);
+  const [relationships, reloadRelationships] = useRelationships(currentWorldId);
   const [sourceId, setSourceId] = useState("");
   const [targetId, setTargetId] = useState("");
   const [relType, setRelType] =
     useState<Relationship["relationshipType"]>("ally");
 
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    (async () => {
-      const nextEntities = await getAllEntities(currentWorldId);
-      if (cancelled) return;
-      setEntities(nextEntities);
-      const nextRelationships = await getRelationships(currentWorldId);
-      if (!cancelled) setRelationships(nextRelationships);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -61,13 +46,13 @@ export function ConnectionsPage() {
       targetType: target.type,
       relationshipType: relType,
     });
-    setRelationships(await getRelationships(currentWorldId));
+    await reloadRelationships();
   }
 
   async function handleDelete(id: string) {
     if (!currentWorldId) return;
     await deleteRelationship(id);
-    setRelationships(await getRelationships(currentWorldId));
+    await reloadRelationships();
   }
 
   const currentWorld = useWorldStore(

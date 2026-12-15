@@ -1,5 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { createEvent, getEntitiesByType } from "../db/entities";
+import { useState, type FormEvent } from "react";
+import { createEvent } from "../db/entities";
+import { useEntitiesOfType } from "../shared/hooks/useWorldEntities";
 import type { WorldEvent, Character, Location } from "../types/entities";
 import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
@@ -9,9 +10,9 @@ import { EmptyBox } from "../components/EmptyBox";
 export function TimelinePage() {
   const { theme } = useTheme();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [events, setEvents] = useState<WorldEvent[]>([]);
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [locations, setLocations] = useState<Location[]>([]);
+  const [events, reloadEvents] = useEntitiesOfType<WorldEvent>(currentWorldId, "event");
+  const [characters] = useEntitiesOfType<Character>(currentWorldId, "character");
+  const [locations] = useEntitiesOfType<Location>(currentWorldId, "location");
   const [showForm, setShowForm] = useState(false);
 
   const [name, setName] = useState("");
@@ -23,18 +24,6 @@ export function TimelinePage() {
 
   const [filterCharacterId, setFilterCharacterId] = useState("");
   const [filterLocationId, setFilterLocationId] = useState("");
-
-  useEffect(() => {
-    if (currentWorldId) {
-      refresh(currentWorldId);
-    }
-  }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setEvents(await getEntitiesByType<WorldEvent>(worldId, "event"));
-    setCharacters(await getEntitiesByType<Character>(worldId, "character"));
-    setLocations(await getEntitiesByType<Location>(worldId, "location"));
-  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -54,7 +43,7 @@ export function TimelinePage() {
     setLocationId("");
     setParticipantIds([]);
     setShowForm(false);
-    await refresh(currentWorldId);
+    await reloadEvents();
   }
 
   function toggleParticipant(id: string) {

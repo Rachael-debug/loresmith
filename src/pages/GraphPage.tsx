@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ReactFlow, Background, Controls, type Node, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { getAllEntities, getRelationships } from '../db/entities';
+import { useRelationships, useWorldEntities } from '../shared/hooks/useWorldEntities';
 import type { AnyEntity, Relationship } from '../types/entities';
 import { MultiEdge } from '../components/MultiEdge';
 import { useWorldStore } from '../store/worldStore';
@@ -69,23 +69,8 @@ function toEdges(relationships: Relationship[]): Edge[] {
 export function GraphPage() {
   const { theme } = useTheme();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [entities, setEntities] = useState<AnyEntity[]>([]);
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
-
-  useEffect(() => {
-    if (!currentWorldId) return;
-    let cancelled = false;
-    (async () => {
-      const nextEntities = await getAllEntities(currentWorldId);
-      if (cancelled) return;
-      setEntities(nextEntities);
-      const nextRelationships = await getRelationships(currentWorldId);
-      if (!cancelled) setRelationships(nextRelationships);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [currentWorldId]);
+  const [entities] = useWorldEntities(currentWorldId);
+  const [relationships] = useRelationships(currentWorldId);
 
   const nodes = useMemo(() => layoutNodes(entities), [entities]);
   const edges = useMemo(() => toEdges(relationships), [relationships]);

@@ -1,12 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTheme } from "../theme/theme";
 import { useWorldStore } from "../store/worldStore";
-import {
-  getEntitiesByType,
-  getAllEntities,
-  deleteEntity,
-} from "../db/entities";
-import type { Character, AnyEntity } from "../types/entities";
+import { deleteEntity } from "../db/entities";
+import { useEntitiesOfType, useWorldEntities } from "../shared/hooks/useWorldEntities";
+import { useResetOnChange } from "../shared/hooks/useResetOnChange";
+import type { Character } from "../types/entities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { RichTextView } from "../components/editor/RichTextView";
 import WorldNav from "../components/WorldNav";
@@ -19,26 +17,16 @@ export function CharacterListPage() {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  // const [world, setWorld] = useState<World | null>(null);
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
+  const [characters, reloadCharacters] = useEntitiesOfType<Character>(currentWorldId, "character");
+  const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
   const [selectedCharacter, setSelectedCharacter] = useState<Character>();
-
-  useEffect(() => {
-    if (currentWorldId) refresh(currentWorldId);
-  }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setCharacters(await getEntitiesByType<Character>(worldId, "character"));
-    setAllEntities(await getAllEntities(worldId));
-    setSelectedCharacter(undefined)
-  }
-
+  useResetOnChange(currentWorldId, () => setSelectedCharacter(undefined));
 
   async function handleDelete(id: string) {
     if (!currentWorldId) return;
     await deleteEntity(id);
-    await refresh(currentWorldId);
+    await Promise.all([reloadCharacters(), reloadAllEntities()]);
+    setSelectedCharacter(undefined);
   }
 
   const currentWorld = useWorldStore(

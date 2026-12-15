@@ -1,12 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTheme } from "../theme/theme";
-import {
-  createFaction,
-  getEntitiesByType,
-  getAllEntities,
-} from "../db/entities";
+import { createFaction } from "../db/entities";
+import { useEntitiesOfType, useWorldEntities } from "../shared/hooks/useWorldEntities";
 import { EntityForm } from "../components/EntityForm";
-import type { Faction, AnyEntity } from "../types/entities";
+import type { Faction } from "../types/entities";
 import { EntityLookupProvider } from "../components/editor/EntityLookupContext";
 import { RichTextView } from "../components/editor/RichTextView";
 import { useWorldStore } from "../store/worldStore";
@@ -16,21 +13,10 @@ import { EmptyBox } from "../components/EmptyBox";
 export function FactionListPage() {
   const { theme } = useTheme();
   const currentWorldId = useWorldStore((s) => s.currentWorldId);
-  const [factions, setFactions] = useState<Faction[]>([]);
+  const [factions, reloadFactions] = useEntitiesOfType<Faction>(currentWorldId, "faction");
   const [showForm, setShowForm] = useState(false);
   const [factionType, setFactionType] = useState<string>("");
-  const [allEntities, setAllEntities] = useState<AnyEntity[]>([]);
-
-  useEffect(() => {
-    if (currentWorldId) {
-      refresh(currentWorldId);
-    }
-  }, [currentWorldId]);
-
-  async function refresh(worldId: string) {
-    setFactions(await getEntitiesByType<Faction>(worldId, "faction"));
-    setAllEntities(await getAllEntities(worldId));
-  }
+  const [allEntities, reloadAllEntities] = useWorldEntities(currentWorldId);
 
   async function handleCreate(data: {
     name: string;
@@ -40,7 +26,7 @@ export function FactionListPage() {
     if (!currentWorldId) return;
     await createFaction(currentWorldId, { ...data, factionType });
     setShowForm(false);
-    await refresh(currentWorldId);
+    await Promise.all([reloadFactions(), reloadAllEntities()]);
   }
 
   const currentWorld = useWorldStore(
