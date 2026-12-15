@@ -47,7 +47,7 @@ export default function WorldNav({ title, world, children }: WorldNavProps) {
   return (
     <div className="">
       <div
-        className={`flex items-center justify-between px-4 py-2 font-display border-b border-b-border  ${theme.id === "literary-historical" ? "bg-bg-surface-alt after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#1a1a14] after:opacity-[0.06]" : " bg-bg-surface "}`}
+        className={`flex items-center justify-between px-4 py-2 font-display border-b border-b-border  ${theme.classes.headerBar}`}
       >
         <div className="flex items-center gap-3">
           <MobileNavigationTrigger />
