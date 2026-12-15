@@ -76,7 +76,7 @@ export function IdentitySection({ draft, onChange }: SectionProps) {
           Tags
         </span>
         <div
-          className={`rounded-sm border border-border ${theme.id === "literary-historical" ? "bg-bg-surface-alt" : "bg-bg-surface"} px-2 py-2 text-sm text-text-primary`}
+          className={`rounded-sm border border-border ${theme.classes.inputSurface} px-2 py-2 text-sm text-text-primary`}
         >
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
