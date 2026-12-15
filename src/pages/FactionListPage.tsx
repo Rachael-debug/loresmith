@@ -42,7 +42,7 @@ export function FactionListPage() {
       >
         <button
           onClick={() => setShowForm((s) => !s)}
-          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.id === "literary-historical" ? "text-white" : ""} `}
+          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.classes.inverseText} `}
         >
           + Add {theme.vocabulary.entityLabels.faction.toLowerCase()}
         </button>
