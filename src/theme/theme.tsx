@@ -124,6 +124,18 @@ export interface ThemeClasses {
   sidebar: string;
   /** Left border of the main content pane next to the sidebar. */
   mainPane: string;
+  /** Forces white text where the literary theme sits text on a dark fill. */
+  inverseText: string;
+  /** Subtitle under the app name in the world sidebar. */
+  worldSubtitleText: string;
+  /** Colour of horizontal rules in the world sidebar. */
+  rule: string;
+  /** Box around the active-world picker. */
+  worldPicker: string;
+  /** Small labels that take the accent colour in the literary theme. */
+  accentLabel: string;
+  /** Text style of the active-world select. */
+  worldPickerSelect: string;
 }
 
 // ----- Full theme definition ----------------------------------------------------------
@@ -240,6 +252,12 @@ export const darkFantasyTheme: Theme = {
     navHeadingRuled: "text-text-primary border-border",
     sidebar: "",
     mainPane: "border-border",
+    inverseText: "",
+    worldSubtitleText: "italic text-text-secondary",
+    rule: "border-border",
+    worldPicker: "border-border before:content-[''] before:absolute before:inset-0.75 before:border before:border-[rgba(200,169,110,0.06)] before:pointer-events-none",
+    accentLabel: "text-text-secondary",
+    worldPickerSelect: "text-text-primary text-xs",
   },
 };
 
@@ -351,6 +369,12 @@ export const romanceTheme: Theme = {
     navHeadingRuled: "text-text-primary border-border",
     sidebar: "border-t-4 border-accent-primary",
     mainPane: "border-border",
+    inverseText: "",
+    worldSubtitleText: "uppercase text-[10px] text-text-secondary",
+    rule: "border-border",
+    worldPicker: "border-border",
+    accentLabel: "text-text-secondary",
+    worldPickerSelect: "text-text-onAccent italic",
   },
 };
 
@@ -455,6 +479,12 @@ export const literaryHistoricalTheme: Theme = {
     navHeadingRuled: "text-accent-primary border-accent-primary",
     sidebar: "border-t-4 border-accent-primary",
     mainPane: "border-l-4 border-accent-primary",
+    inverseText: "text-white",
+    worldSubtitleText: "uppercase text-[10px] text-accent-primary",
+    rule: "border-accent-primary",
+    worldPicker: "bg-bg-surface-alt/5 border-accent-primary/35",
+    accentLabel: "text-accent-primary",
+    worldPickerSelect: "text-text-onAccent italic text-white",
   },
 };
 

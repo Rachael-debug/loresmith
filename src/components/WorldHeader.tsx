@@ -33,25 +33,25 @@ export function WorldHeader() {
               <IconSword size={13} />
             </div>
             <span
-              className={`font-display text-lg tracking-[0.12em] text-text-primary ${theme.id === "literary-historical" ? "text-white" : ""}`}
+              className={`font-display text-lg tracking-[0.12em] text-text-primary ${theme.classes.inverseText}`}
             >
               Loresmith
             </span>
           </div>
           <p
-            className={`text-xs  font-light tracking-widest ${theme.id !== "dark-fantasy" ? "uppercase text-[10px]" : "italic"} ${theme.id === "literary-historical" ? "text-accent-primary" : " text-text-secondary"} `}
+            className={`text-xs  font-light tracking-widest ${theme.classes.worldSubtitleText} `}
           >
             {theme.vocabulary.worldSubtitle}
           </p>
         </div>
         <hr
-          className={`${theme.id === "literary-historical" ? "border-accent-primary" : " border-border"}`}
+          className={`${theme.classes.rule}`}
         />
         <div
-          className={`px-2  relative py-2 mx-3 my-2 border  bg-bg-surface-alt rounded-sm ${theme.id === "dark-fantasy" ? "border-border before:content-[''] before:absolute before:inset-0.75 before:border before:border-[rgba(200,169,110,0.06)] before:pointer-events-none" : theme.id === "literary-historical" ? "bg-bg-surface-alt/5 border-accent-primary/35" : "border-border"} `}
+          className={`px-2  relative py-2 mx-3 my-2 border  bg-bg-surface-alt rounded-sm ${theme.classes.worldPicker} `}
         >
           <p
-            className={`pl-1 text-[10px] uppercase tracking-widest ${theme.id === "literary-historical" ? "text-accent-primary" : "text-text-secondary "} `}
+            className={`pl-1 text-[10px] uppercase tracking-widest ${theme.classes.accentLabel} `}
           >
             Active {theme.vocabulary.worldLabel}:
           </p>
@@ -63,7 +63,7 @@ export function WorldHeader() {
               // const pathTail = location.pathname.split("/").slice(3).join("/") || "all";
               navigate(`/world/${nextWorldId}`);
             }}
-            className={` w-full focus:outline-0 font-display text-text-onAccent text-sm ${theme.id !== "dark-fantasy" ? "text-text-onAccent italic" : "text-text-primary"}  ${theme.id === "literary-historical" ? "text-white" : ""}  ${theme.id === "dark-fantasy" ? "text-xs" : ""}`}
+            className={` w-full focus:outline-0 font-display text-text-onAccent text-sm ${theme.classes.worldPickerSelect}`}
           >
             {worlds.map((w) => (
               <option key={w.id} value={w.id}>
