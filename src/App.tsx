@@ -118,19 +118,6 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-// function ThemeSwitcher() {
-//   const { setThemeId } = useTheme();
-//   const ids = Object.keys(themes) as ThemeId[];
-//   return (
-//     <div className="flex gap-2 px-8 pt-4">
-//       {ids.map((id) => (
-//         <button key={id} onClick={() => setThemeId(id)} className="rounded-md border border-border bg-bg-surface px-3 py-1.5 text-text-primary">
-//           {themes[id].name}
-//         </button>
-//       ))}
-//     </div>
-//   );
-// }
 function WorldShell() {
   const { theme } = useTheme();
   const location = useLocation();
