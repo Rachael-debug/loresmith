@@ -51,7 +51,7 @@ export function EntityListLayout<T extends AnyEntity>({
       <WorldNav title={title} world={worldName}>
         <button
           onClick={onAdd}
-          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.id === "literary-historical" ? "text-white" : ""} `}
+          className={`rounded-lg text-xs border border-border bg-bg-surface px-3 py-1.5 text-text-primary ${theme.classes.inverseText} `}
         >
           + Add {addLabel.toLowerCase()}
         </button>
