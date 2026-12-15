@@ -80,7 +80,7 @@ export function EntityEditor<P extends object>({
   return (
     <div className="flex flex-col h-screen ">
       <header
-        className={`flex sticky items-center justify-between p-4 font-display border-b border-b-border  ${theme.id === "literary-historical" ? "bg-bg-surface-alt after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#1a1a14] after:opacity-[0.06]" : " bg-bg-surface "}`}
+        className={`flex sticky items-center justify-between p-4 font-display border-b border-b-border  ${theme.classes.headerBar}`}
       >
         <div className="flex gap-2 items-center">
           <MobileNavigationTrigger />
@@ -107,9 +107,9 @@ export function EntityEditor<P extends object>({
             <p
               key={s.id}
               onClick={() => setActiveSectionId(s.id)}
-              className={`nav flex w-full items-center gap-2 px-4 py-1 text-left text-sm font-body border-0 cursor-pointer  ${theme.id === "romance" ? "border-r-2" : "border-l-2"} hover:bg-bg-surface  ${
+              className={`nav flex w-full items-center gap-2 px-4 py-1 text-left text-sm font-body border-0 cursor-pointer  ${theme.classes.sectionNavItem} hover:bg-bg-surface  ${
                 activeSectionId === s.id
-                  ? ` text-text-primary  ${theme.id === "romance" ? "border-r-2 border-accent-primary" : "border-l-2"}`
+                  ? ` text-text-primary  ${theme.classes.sectionNavItemActive}`
                   : "text-text-secondary border-transparent"
               }`}
             >
@@ -127,7 +127,7 @@ export function EntityEditor<P extends object>({
             className="mb-6 w-full border-none bg-transparent font-display text-2xl text-text-primary outline-none"
           />
           <div>
-            <p className={`${theme.id !== "dark-fantasy" ? "text-accent-primary" : "text-accent-secondary"} uppercase font-body text-[10px] tracking-widest`}>
+            <p className={`${theme.classes.sectionEyebrow} uppercase font-body text-[10px] tracking-widest`}>
               section {sectionNumber} of {sections.length}
             </p>
             {activeSection.desc !== undefined ? (

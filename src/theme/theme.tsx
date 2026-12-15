@@ -101,6 +101,23 @@ export interface VocabularyTokens {
   arcThreeSubtitle: string;
 }
 
+// ----- Class slots --------------------------------------------------------------------
+// Tailwind class strings for the few places where themes differ in structure,
+// not just colour (extra borders, pseudo-element rules, italic vs uppercase).
+// Components use theme.classes.<slot> instead of checking theme.id inline.
+// Prefer a colour/shape token or a vocabulary entry when one fits.
+
+export interface ThemeClasses {
+  /** Background of page header bars (editor and WorldNav). */
+  headerBar: string;
+  /** Border side of section sidebar items (romance mirrors to the right). */
+  sectionNavItem: string;
+  /** Extra classes on the active section sidebar item. */
+  sectionNavItemActive: string;
+  /** Colour of small 'section X of Y' style eyebrow labels. */
+  sectionEyebrow: string;
+}
+
 // ----- Full theme definition ----------------------------------------------------------
 
 export interface Theme {
@@ -110,6 +127,7 @@ export interface Theme {
   fonts: FontTokens;
   shape: ShapeTokens;
   vocabulary: VocabularyTokens;
+  classes: ThemeClasses;
 }
 
 // ----- Concrete theme: dark fantasy ----------------------------------------------------
@@ -204,6 +222,12 @@ export const darkFantasyTheme: Theme = {
     arcOneSubtitle: "Where do we meet them? What is their lie or false belief?",
   arcTwoSubtitle: "What forces them to question who they are?",
   arcThreeSubtitle: "Who do they become? What do they accept or reject?",
+  },
+  classes: {
+    headerBar: "bg-bg-surface",
+    sectionNavItem: "border-l-2",
+    sectionNavItemActive: "border-l-2",
+    sectionEyebrow: "text-accent-secondary",
   },
 };
 
@@ -306,6 +330,12 @@ export const romanceTheme: Theme = {
   arcTwoSubtitle: "What forces them to feel again despite themselves?",
   arcThreeSubtitle: "What do they ultimately choose — love or safety?",
   },
+  classes: {
+    headerBar: "bg-bg-surface",
+    sectionNavItem: "border-r-2",
+    sectionNavItemActive: "border-r-2 border-accent-primary",
+    sectionEyebrow: "text-accent-primary",
+  },
 };
 
 // ----- Concrete theme: literary / historical ----------------------------------------------
@@ -399,6 +429,12 @@ export const literaryHistoricalTheme: Theme = {
     arcOneSubtitle: "Where do we find them? What is their position at the story's start?",
   arcTwoSubtitle: "What disrupts their world and sets the plot in motion?",
   arcThreeSubtitle: "Where do they end? What has changed — in them or in their world?",
+  },
+  classes: {
+    headerBar: "bg-bg-surface-alt after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#1a1a14] after:opacity-[0.06]",
+    sectionNavItem: "border-l-2",
+    sectionNavItemActive: "border-l-2",
+    sectionEyebrow: "text-accent-primary",
   },
 };
 
