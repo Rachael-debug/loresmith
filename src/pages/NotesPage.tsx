@@ -264,7 +264,12 @@ export function NotesPage() {
       </main>
       {
         showAddConfirm && (
-          <AddNote/>
+          <AddNote
+            onClose={() => setShowAddConfirm(false)}
+            onCreated={() => {
+              if (currentWorldId) refresh(currentWorldId);
+            }}
+          />
         )
       }
     </EntityLookupProvider>
