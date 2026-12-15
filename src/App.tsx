@@ -154,6 +154,10 @@ function WorldShell() {
     setCurrentWorldId(worldId);
   }, [worldId, worlds, navigate, setCurrentWorldId]);
 
+  // TODO(phase-2): the max-width: 768px check only applies to the character
+  // editor routes, not the location editor routes, so on mobile the sidebar is
+  // shown for characters but hidden for locations. Decide which is intended and
+  // make them consistent. matchMedia is also read once per render, not on resize.
   const hideSidebar =
     (/\/world\/[^/]+\/characters\//.test(location.pathname) &&
       !/\/world\/[^/]+\/characters\/view\//.test(location.pathname) &&
